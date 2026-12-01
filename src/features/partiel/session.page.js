@@ -9,16 +9,14 @@ import { seanceHasContent } from "../edt/edt.utils.js";
 import { routerState } from "../../routing/router.store.js";
 import { BASES2 } from "./bases2.content.js";
 import { MATS, MODES, RATES, SAVOIRS, SESSION_ONLY, TOPIC_SEANCES } from "./partiel.data.js";
-import { idOf, load as loadMaitrise, save as saveMaitrise, slug } from "./maitrise.page.js";
+import { idOf, load as loadMaitrise, slug } from "./maitrise.page.js";
+import { loadDone, loadLx, setDone, setLx, setRating } from "./partiel.store.js";
 import { buildSessions, hm } from "./planning.utils.js";
 
 // Page d'une session de révision : tout ce qu'il faut pour le créneau est ICI (cours, exercices avec
 // corrigé, QCM, cartes), puis un bilan de compétences à noter (mêmes notes que l'onglet Maîtrise).
 // Contenu piochés dans l'app d'après la correspondance thème -> séances (TOPIC_SEANCES) ; à chaque
 // tour d'un même thème on avance dans les listes pour ne pas refaire les mêmes questions.
-const DONE_KEY = "revise.partiel.v1";
-const loadDone = () => { try { return JSON.parse(localStorage.getItem(DONE_KEY) || "{}"); } catch (e) { return {}; } };
-const saveDone = (s) => { try { localStorage.setItem(DONE_KEY, JSON.stringify(s)); } catch (e) {} };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const rotate = (a, k) => (a.length ? [...a.slice(k % a.length), ...a.slice(0, k % a.length)] : a);
 const letters = "ABCDEFGH";
@@ -46,8 +44,6 @@ function exoBlock(e) {
 }
 
 // Exercice de Math1-bases2 (contenu fourni par Yanis, pas dans l'app) : état « je l'avais / à refaire » gardé dans le navigateur.
-const LX_KEY = "revise.bases2.exos.v1";
-const loadLx = () => { try { return JSON.parse(localStorage.getItem(LX_KEY) || "{}"); } catch (e) { return {}; } };
 const lxChip = (v) => (v === "ok" ? ` <span class="chip ok">réussi</span>` : v === "redo" ? ` <span class="chip wa">à refaire</span>` : "");
 function localExoBlock(e) {
   const st = loadLx()[e.id];
@@ -133,8 +129,7 @@ export function sessionPage(id) {
     }));
     root.querySelectorAll("[data-sv]").forEach((b) => b.addEventListener("click", () => reveal(b.closest("[data-qcm]"))));
     root.querySelectorAll("[data-lx]").forEach((b) => b.addEventListener("click", () => {
-      const st2 = loadLx(), v = b.dataset.lx; st2[b.dataset.id] = v;
-      try { localStorage.setItem(LX_KEY, JSON.stringify(st2)); } catch (e) {}
+      const v = b.dataset.lx; setLx(b.dataset.id, v);
       const t = root.querySelector(`[data-lxst="${b.dataset.id}"]`); if (t) t.innerHTML = lxChip(v);
     }));
     root.querySelectorAll("[data-fcshow]").forEach((b) => b.addEventListener("click", () => { root.querySelector(`[data-fcback="${b.dataset.fcshow}"]`).hidden = false; b.hidden = true; renderMath(root); }));
@@ -142,13 +137,13 @@ export function sessionPage(id) {
     const upd = () => { const r = loadMaitrise(), n = comps.filter((k) => r[k.id] !== undefined).length; const t = root.querySelector("#sess-rated"); if (t) t.textContent = `${n}/${comps.length} compétences notées`; };
     upd();
     root.querySelectorAll("[data-cp]").forEach((b) => b.addEventListener("click", () => {
-      const r = loadMaitrise(), v = +b.dataset.v, id2 = b.dataset.cp;
-      if (r[id2] === v) delete r[id2]; else r[id2] = v;
-      saveMaitrise(r);
+      const v = +b.dataset.v, id2 = b.dataset.cp;
+      setRating(id2, loadMaitrise()[id2] === v ? null : v);
+      const r = loadMaitrise();
       root.querySelectorAll(`[data-cp="${id2}"]`).forEach((x) => { const on = r[id2] === +x.dataset.v; x.classList.toggle("pri", on); x.setAttribute("aria-pressed", String(on)); });
       upd();
     }));
-    root.querySelector("#sess-finish")?.addEventListener("click", () => { const d = loadDone(); d[S.id] = 1; saveDone(d); location.hash = "#/partiel/planning"; });
+    root.querySelector("#sess-finish")?.addEventListener("click", () => { setDone(S.id, true); location.hash = "#/partiel/planning"; });
     // Chrono : compte à rebours de la durée du créneau
     let left = minutes * 60, t = null;
     const show = () => { const el2 = root.querySelector("#sess-timer"); if (el2) el2.textContent = `${Math.floor(Math.abs(left) / 60)}:${String(Math.abs(left) % 60).padStart(2, "0")}${left < 0 ? " (dépassé)" : ""}`; };

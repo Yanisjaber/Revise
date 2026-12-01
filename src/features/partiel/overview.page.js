@@ -5,12 +5,11 @@ import { daysUntil, fmtLong } from "../../core/utils/format.js";
 import { CUTOFF, FIRST_DAY, MATS, PROGRAMMES, QUESTIONS, SAVOIRS } from "./partiel.data.js";
 import { readiness, hoursOf, groupsOf } from "./partiel.stats.js";
 import { buildSessions, deadlineOf, hm } from "./planning.utils.js";
+import { loadDone } from "./partiel.store.js";
 import { sessionHref } from "./session.page.js";
 
 // « Centre de contrôle » : une page pour savoir où tu en es — prochain contrôle, ce qui est à faire
 // maintenant, retards, préparation par matière (d'après tes notes de compétences), charge par jour.
-const DONE_KEY = "revise.partiel.v1";
-const loadDone = () => { try { return JSON.parse(localStorage.getItem(DONE_KEY) || "{}"); } catch (e) { return {}; } };
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const fd = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short" });
 const addDays = (s, n) => { const [y, m, d] = s.split("-").map(Number); return iso(new Date(y, m - 1, d + n)); };

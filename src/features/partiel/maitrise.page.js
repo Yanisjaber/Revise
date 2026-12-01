@@ -5,9 +5,8 @@ import { MATS, RATES, SAVOIRS } from "./partiel.data.js";
 // Onglet « Maîtrise » : un score par matière, calculé d'après ce que tu sais faire. Chaque ligne du
 // programme se note de 0 à 3 ; score = total des notes / maximum possible. Cliquer une matière
 // ouvre la liste complète de ce qu'il faut savoir pour le contrôle.
-export const KEY = "revise.maitrise.v1";
-export const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
-export const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+import { loadRatings, setRating } from "./partiel.store.js";
+export const load = loadRatings;
 export const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const idOf = (m, g, t) => `${m}:${slug(g)}:${slug(t)}`;
 const allItems = (m) => SAVOIRS[m].flatMap((g) => g.items.map((t) => ({ g: g.g, t, id: idOf(m, g.g, t) })));
@@ -53,9 +52,8 @@ export function maitriseDetail(m) {
     <h1 style="margin:0;color:${c}">${esc(MATS[m].nom)}</h1>
     <div class="card" style="margin:12px 0;border-top:3px solid ${c}"><div class="row" style="justify-content:space-between;align-items:center"><span style="font-size:2rem;font-weight:800">${sc.pct} %</span><span class="chip ${cls}">${lab}</span></div><div class="bar" style="margin-top:6px"><i style="width:${sc.pct}%;background:${c}"></i></div><div class="muted tiny" style="margin-top:6px">${sc.mastered}/${sc.n} maîtrisés · ${sc.rated}/${sc.n} notés. Liste d'après les mails de l'université et les séances de l'app.</div></div>${groups}`;
   const after = () => document.querySelectorAll("#view [data-mr]").forEach((b) => b.addEventListener("click", () => {
-    const s = load(), v = Number(b.dataset.v);
-    if (s[b.dataset.mr] === v) delete s[b.dataset.mr]; else s[b.dataset.mr] = v;
-    save(s); const y = window.scrollY; rerender(); requestAnimationFrame(() => window.scrollTo(0, y));
+    const v = Number(b.dataset.v), cur = load()[b.dataset.mr];
+    setRating(b.dataset.mr, cur === v ? null : v); const y = window.scrollY; rerender(); requestAnimationFrame(() => window.scrollTo(0, y));
   }));
   return { html, after };
 }

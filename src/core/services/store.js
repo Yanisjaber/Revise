@@ -4,7 +4,8 @@ const KEY = "l1s1_v1";
 
 const OWNER_KEY = "l1s1_owner";
 
-const MAPS = ["read", "notes", "activity", "reponses", "elo", "seanceNotes", "ccProg"];
+// "partiel" : onglet Partiel (sessions faites, notes de compétences, créneaux manuels, exercices de Math1-bases2) ; voir features/partiel/partiel.store.js
+const MAPS = ["read", "notes", "activity", "reponses", "elo", "seanceNotes", "ccProg", "partiel"];
 
 const listeners = new Set();
 

@@ -1,7 +1,16 @@
+import { onChange, sync } from "../../core/services/store.js";
+import { rerender } from "../../routing/navigation.js";
+import { migrateLegacy } from "./partiel.store.js";
 import { controlCenter } from "./overview.page.js";
 import { maitriseDetail, maitrisePage } from "./maitrise.page.js";
 import { planningPage } from "./planning.page.js";
 import { sessionPage } from "./session.page.js";
+
+// Reprise des données saisies avant la synchronisation, puis un seul nouveau rendu quand la base a répondu
+// (les notes, sessions faites et créneaux d'un autre appareil apparaissent alors sans recharger).
+migrateLegacy();
+let premiereSync = sync.status === "ok";
+onChange(() => { if (!premiereSync && sync.status === "ok") { premiereSync = true; if (location.hash.startsWith("#/partiel")) rerender(); } });
 
 // Page « Partiel » : trois onglets (Vue d'ensemble = centre de contrôle, Planning, Maîtrise) sous une seule
 // entrée du menu, plus la page d'une session (#/partiel/session/<id>).

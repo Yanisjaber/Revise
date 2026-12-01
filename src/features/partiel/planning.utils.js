@@ -13,7 +13,7 @@ import { slotsOn } from "./planning.slots.js";
 export const DAY_START = 8 * 60 + 15, DAY_END = 22 * 60;
 export const LUNCH = [12 * 60, 13 * 60 + 30]; // pause repas, tous les jours : 12h-13h30
 const MARGIN = 15, BREAK = 15, MIN_SESSION = 30, PREFERRED = 90, MAX_SESSION = 120;
-const MAX_DAY_MIN = 9 * 60; // pas plus de 9 h de révision par jour (on garde les premières sessions de la journée)
+const MAX_DAY_MIN = 13 * 60; // plafond de révision par jour : 13 h = pratiquement toute la plage 8h15-22h (hors repas et pauses), les soirs sont remplis (on garde les premières sessions si jamais le plafond est atteint)
 
 export const hm = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 const addDays = (iso, n) => { const [y, m, d] = iso.split("-").map(Number); const t = new Date(y, m - 1, d + n); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };

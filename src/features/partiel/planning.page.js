@@ -8,13 +8,11 @@ import { buildSessions, DAY_END, DAY_START, hm, LUNCH } from "./planning.utils.j
 // Grille affichée : 7h30 -> 22h30 (un peu plus large que la plage de révision, 8h15 -> 22h).
 const GRID_START = 7 * 60 + 30, GRID_END = 22 * 60 + 30;
 import { addSlot, loadSlots, removeSlot, slotsOn } from "./planning.slots.js";
+import { loadDone, setDone } from "./partiel.store.js";
 import { sessionHref } from "./session.page.js";
 
 // Onglet « Planning » : emploi du temps de la semaine + sessions de révision placées dans les trous
 // (jamais sur un cours). Cases « fait » partagées avec la page Partiel (même clé).
-const KEY = "revise.partiel.v1";
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
-const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const monday = (d) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
@@ -29,7 +27,7 @@ const top = (min) => ((min - GRID_START) / 60) * PX;
 
 export function planningPage() {
   if (!planState.week) planState.week = monday(new Date() < FIRST_WEEK ? FIRST_WEEK : new Date());
-  const start = planState.week, st = load();
+  const start = planState.week, st = loadDone();
   const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(start); d.setDate(d.getDate() + i); return d; });
   const { sessions, left } = buildSessions();
   const mySlots = loadSlots().sort((a, b) => (a.date + a.s).localeCompare(b.date + b.s));
@@ -106,9 +104,7 @@ export function planningPage() {
 
   const after = () => {
     document.querySelectorAll("#view input[data-pt]").forEach((cb) => cb.addEventListener("change", () => {
-      const s = load();
-      if (cb.checked) s[cb.dataset.pt] = 1; else delete s[cb.dataset.pt];
-      save(s); rerender();
+      setDone(cb.dataset.pt, cb.checked); rerender();
     }));
     const $ = (id) => document.getElementById(id);
     $("sl-add")?.addEventListener("click", () => {
