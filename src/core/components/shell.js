@@ -21,6 +21,7 @@ export function shell() {
       <a href="#/todos" data-nav="todos">${icon("todo")}To do list</a>
       <a href="#/notes" data-nav="notes">${icon("chart")}Notes &amp; CC</a>
       <a href="#/elo" data-nav="elo">${icon("flag")}Elo</a>
+      <a href="#/partiel" data-nav="partiel">${icon("book")}Partiel</a>
       <div class="sep">Matières</div>${navSubj}
       ${archivedMatieres().length ? `<a href="#/archives" data-nav="archives">${icon("book")}Archives</a>` : ""}
       <div class="sep">S'entraîner</div>

@@ -18,6 +18,7 @@ import { cardsSetup, cardsView } from "../features/flashcards/flashcards.page.js
 import { cardsState } from "../features/flashcards/flashcards.store.js";
 import { archives, matiere, subjects } from "../features/matieres/matieres.page.js";
 import { notes } from "../features/notes/notes.page.js";
+import { partielPage } from "../features/partiel/partiel.page.js";
 import { qcmAdminForm, qcmAdminList } from "../features/quiz/quiz-admin.page.js";
 import { quizSetup, quizView } from "../features/quiz/quiz.page.js";
 import { quizState } from "../features/quiz/quiz.store.js";
@@ -38,6 +39,7 @@ function isTopLevel(p) {
   if (!p.length) return true;
   if (["edt", "cal", "todos", "notes", "compte", "archives"].includes(p[0])) return true;
   if (["elo", "qcm", "eval", "cards"].includes(p[0]) && !p[1]) return true;
+  if (p[0] === "partiel" && !p[2]) return true;
   if (p[0] === "m" && p[1]) return true;
   return false;
 }
@@ -69,6 +71,7 @@ export async function route() {
     else if (p[0] === "cal") ({ html, after } = calendar(r.q));
     else if (p[0] === "todos") ({ html, after } = todosPage());
     else if (p[0] === "notes") ({ html, after } = notes());
+    else if (p[0] === "partiel") ({ html, after } = partielPage(p.slice(1)));
     else if (p[0] === "elo" && !p[1]) ({ html, after } = eloPage());
     else if (p[0] === "elo" && p[1]) ({ html, after } = eloDetail(p[1]));
     else if (p[0] === "ccprep" && p[1]) ({ html, after } = ccPrepPage(p[1]));
