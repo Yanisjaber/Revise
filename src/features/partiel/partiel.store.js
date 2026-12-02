@@ -6,6 +6,7 @@ import { commit, state } from "../../core/services/store.js";
 //   done:<id session>   -> 1                    session terminée
 //   rate:<id compétence> -> 0..3                note de compétence (Maîtrise et bilan de session)
 //   slot:<id>           -> { kind, date, s, e, rep, label }   créneau « je peux / je ne peux pas réviser »
+//   plan:<id session>   -> { iso, s, e, m, topic, pass, mode, t, noContent }   session de planning DÉJÀ PASSÉE, figée (jamais recalculée)
 //   lx:<id exercice>    -> "ok" | "redo"        exercices de Math1-bases2
 const area = () => state.partiel || (state.partiel = {});
 const live = (prefix) => Object.entries(area()).filter(([k, e]) => k.startsWith(prefix) && e && !e.del).map(([k, e]) => [k.slice(prefix.length), e.v]);
@@ -18,6 +19,9 @@ export function setDone(id, on) { if (on) put("done:" + id, 1); else drop("done:
 
 export const loadRatings = () => Object.fromEntries(live("rate:"));
 export function setRating(id, v) { if (v === null || v === undefined) drop("rate:" + id); else put("rate:" + id, v); flush(); }
+
+export const loadFrozen = () => live("plan:").map(([id, v]) => ({ ...v, id })).sort((a, b) => (a.iso + String(a.s).padStart(4, "0")).localeCompare(b.iso + String(b.s).padStart(4, "0")));
+export function freezeSessions(list) { let n = 0; list.forEach((x) => { const k = "plan:" + x.id; if (!(k in area())) { const { id, ...rest } = x; put(k, rest); n++; } }); if (n) flush(); return n; }
 
 export const loadLx = () => Object.fromEntries(live("lx:"));
 export function setLx(id, v) { put("lx:" + id, v); flush(); }

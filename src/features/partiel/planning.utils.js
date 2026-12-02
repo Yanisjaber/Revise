@@ -1,5 +1,6 @@
 import { D } from "../../core/services/app-data.js";
 import { edtOf, toMin } from "../edt/edt.utils.js";
+import { freezeSessions, loadDone, loadFrozen } from "./partiel.store.js";
 import { CUTOFF, FIRST_DAY, MODES, START_DAY, PROGRAMMES, SAVOIRS, TOPIC_SEANCES, WORKLOAD } from "./partiel.data.js";
 import { BASES2 } from "./bases2.content.js";
 import { slotsOn } from "./planning.slots.js";
@@ -60,7 +61,7 @@ export function blocksOf([ws, we]) {
   return out;
 }
 
-const FALLBACK_DEADLINE = { bas: "2026-12-07", sn: "2026-12-07", bases2: "2026-12-09", calc1: "2026-12-07", algo1: "2026-12-17" };
+const FALLBACK_DEADLINE = { bas: "2026-12-07", sn: "2026-12-07", bases2: "2026-12-09", calc1: "2026-12-14", algo1: "2026-12-17" };
 
 // Créneaux de l'EDT marqués « contrôle continu » (case CC du créneau) pour une matière : ce sont les vrais horaires.
 const ccSlots = (m) => (D.edt?.events || []).filter((e) => e.cc && !e.cancelled && e.m === m && e.d >= "2026-12-01" && e.d <= CUTOFF);
@@ -98,10 +99,20 @@ export function buildSessions(getEvents = edtOf) {
   const examDays = new Set(Object.values(dl));
   const earlyCC = (iso2) => mats.some((m) => ccSlots(m).some((e) => e.d === iso2 && toMin(e.s) < 10 * 60));
   const dayEndOf = (iso2) => { const nx = addDays(iso2, 1); return earlyCC(nx) ? 21 * 60 : examDays.has(nx) ? 21 * 60 + 30 : DAY_END; }; // veille de contrôle : on se couche plus tôt
+  // Le passé n'est JAMAIS recalculé : une session dont l'heure de fin est passée est figée dans la base (zone « partiel »,
+  // clés plan:*) et ne bouge plus quand une date ou l'EDT change. On génère seulement APRÈS la dernière session figée ;
+  // les sessions figées servent de point de départ (heures faites, thème atteint, sessions du jour déjà placées).
+  const now = new Date(), pad = (n) => String(n).padStart(2, "0");
+  const todayIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`, nowMin = now.getHours() * 60 + now.getMinutes();
+  const isPast = (x) => x.iso < todayIso || (x.iso === todayIso && x.e <= nowMin);
+  const frozen = loadFrozen();
+  const frozenIds = new Set(frozen.map((x) => x.id));
+  const last = frozen.reduce((a, x) => (!a || x.iso > a.iso || (x.iso === a.iso && x.e > a.e) ? x : a), null);
+  const frozenMin = {}; frozen.forEach((x) => { frozenMin[x.iso] = (frozenMin[x.iso] || 0) + (x.e - x.s); });
   const blocks = [];
-  for (let iso = FIRST_DAY; iso <= CUTOFF; iso = addDays(iso, 1)) {
-    let total = 0;
-    for (const win of freeWindows(iso, getEvents(iso), dayEndOf(iso))) for (const [s, e] of blocksOf(win)) { if (total + (e - s) > MAX_DAY_MIN) continue; total += e - s; blocks.push({ iso, s, e, len: e - s }); }
+  for (let iso = last && last.iso > FIRST_DAY ? last.iso : FIRST_DAY; iso <= CUTOFF; iso = addDays(iso, 1)) {
+    let total = frozenMin[iso] || 0;
+    for (const win of freeWindows(iso, getEvents(iso), dayEndOf(iso))) for (const [s, e] of blocksOf(win)) { if (last && iso === last.iso && s < last.e) continue; if (total + (e - s) > MAX_DAY_MIN) continue; total += e - s; blocks.push({ iso, s, e, len: e - s }); }
   }
   const can = (m, b) => b.iso >= (START_DAY[m] || FIRST_DAY) && b.iso < dl[m];
   const avail = Object.fromEntries(mats.map((m) => { const a = new Array(blocks.length + 1).fill(0); for (let i = blocks.length - 1; i >= 0; i--) a[i] = a[i + 1] + (can(m, blocks[i]) ? blocks[i].len : 0); return [m, a]; }));
@@ -120,7 +131,10 @@ export function buildSessions(getEvents = edtOf) {
   // Plancher : assez de temps pour voir CHAQUE thème au moins une fois (une session par thème) avant le contrôle.
   const need = Object.fromEntries(mats.map((m) => [m, Math.min(Math.max(H * WORKLOAD[m], topicsOf(m).length * 90), avail[m][0])]));
   const done = Object.fromEntries(mats.map((m) => [m, 0])), cursor = Object.fromEntries(mats.map((m) => [m, 0]));
-  const sessions = []; let prev = null, day = null, perDay = {};
+  // Seules les sessions réellement terminées (case « Terminer la session ») comptent comme faites : une session passée mais ratée reste à rattraper (même thème, même besoin).
+  const doneIds = loadDone();
+  frozen.forEach((x) => { if (doneIds[x.id] && done[x.m] !== undefined) { done[x.m] += x.e - x.s; cursor[x.m]++; } });
+  const sessions = [...frozen]; let prev = null, day = null, perDay = {};
   blocks.forEach((b, i) => {
     if (b.iso !== day) { day = b.iso; perDay = {}; prev = null; }
     const cand = mats.filter((m) => can(m, b));
@@ -142,5 +156,6 @@ export function buildSessions(getEvents = edtOf) {
     const label = pass < MODES.length || mode !== natural ? MODES[mode] : `révision libre (tour ${pass + 1})`;
     sessions.push({ id: `r:${b.iso}:${hm(b.s)}:${pick}`, noContent: !hasContent(pick, topics[n % topics.length]), iso: b.iso, s: b.s, e: b.e, m: pick, topic: topics[n % topics.length], pass, mode, t: `${topics[n % topics.length]} — ${label}` });
   });
+  freezeSessions(sessions.filter((x) => !frozenIds.has(x.id) && isPast(x)));
   return { sessions, left: [] };
 }
