@@ -444,3 +444,44 @@ span.flatpickr-weekday{color:var(--muted);font-weight:600;font-size:.74rem;text-
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .nt-top{align-items:center;margin-bottom:.5em}.nt-top h1{margin-bottom:0}
+
+/* ── Cours de l'onglet « Matières » (src/features/partiel/matieres.page.js) : mise en page « manuel de cours ». ── */
+.cours-doc{font-size:1.05rem;line-height:1.8;max-width:none;width:100%}
+.cours-doc h3{font-size:1.4rem;line-height:1.3;margin:2.6em 0 .8em;padding:.55em .9em;border-left:6px solid var(--acc);background:var(--accbg);border-radius:0 12px 12px 0;color:var(--text)}
+.cours-doc>h3:first-child{margin-top:.4em}
+.cours-doc h4{font-size:1.1rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:2px solid var(--line);color:var(--acc)}
+.cours-doc p{margin:.7em 0}
+.cours-doc .lead{font-size:1.1rem;padding:16px 20px;background:var(--surface2);border-radius:14px;border:1px solid var(--line);margin:0 0 1.2em}
+.cours-doc .def,.cours-doc .thm,.cours-doc .note,.cours-doc .warn,.cours-doc .ex,.cours-doc .retenir{margin:1.3em 0;padding:14px 18px;border-radius:0 14px 14px 0}
+.cours-doc .retenir{margin-top:1.3em}
+.cours-doc .bt{display:block;font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .45em}
+.cours-doc .def .bt,.cours-doc .thm .bt{color:var(--acc)} .cours-doc .ex .bt{color:var(--green)} .cours-doc .warn .bt{color:var(--amber)} .cours-doc .retenir .bt{color:var(--terra)} .cours-doc .note .bt{color:var(--muted)}
+.cours-doc .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:1.2em 0}
+.cours-doc .two>div{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--surface);overflow:visible}
+.cours-doc .two>div>.bt{margin-bottom:.3em}
+.cours-doc .two .yes{border-top:4px solid var(--ok)} .cours-doc .two .no{border-top:4px solid var(--ko)}
+.cours-doc table.tbl{border-collapse:separate;border-spacing:0;margin:1.2em 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;width:auto;max-width:100%}
+.cours-doc table.tbl th,.cours-doc table.tbl td{padding:9px 16px;border-bottom:1px solid var(--line);text-align:center}
+.cours-doc table.tbl tr:last-child td{border-bottom:0}
+.cours-doc table.tbl td:first-child,.cours-doc table.tbl th:first-child{text-align:left}
+.cours-doc table.tbl tr:nth-child(even) td{background:var(--surface2)}
+.cours-doc figure{margin:1.6em 0;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-align:center}
+.cours-doc figure svg{max-width:100%;height:auto}
+.cours-doc figcaption{text-align:left;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.cours-doc .meth{border:1px solid var(--line);border-radius:14px;margin:1.4em 0;background:var(--surface);overflow:visible}
+.cours-doc .meth-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:var(--accbg);border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+.cours-doc .meth-h .n{width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.cours-doc .meth-h b{font-size:1.05rem} .cours-doc .meth-h .when{margin-left:auto;font-size:.85rem;color:var(--muted)}
+.cours-doc .meth-b{padding:6px 18px 14px}
+.cours-doc ol.steps{list-style:none;counter-reset:st;padding:0;margin:1em 0}
+.cours-doc ol.steps>li{counter-increment:st;position:relative;padding:10px 14px 10px 54px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.cours-doc ol.steps>li::before{content:counter(st);position:absolute;left:14px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--green);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700}
+.cours-doc ul{padding-left:1.3em} .cours-doc li{margin:.35em 0}
+.cours-doc .sum li::marker{color:var(--terra)}
+.cours-obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}
+.cours-obj>div{border-radius:14px;padding:14px 18px;border:1px solid var(--line);background:var(--surface)}
+.cours-obj .go{border-top:4px solid var(--green)} .cours-obj .pre{border-top:4px solid var(--acc)}
+.cours-obj b.t{display:block;margin-bottom:.4em} .cours-obj ul{margin:.2em 0;padding-left:1.2em} .cours-obj li{margin:.3em 0}
+.cours-doc table.tbl th{white-space:nowrap}
+.cours-doc .bt .katex{text-transform:none;letter-spacing:normal}
+.cours-doc table.tbl{display:table;width:100%;overflow:visible}

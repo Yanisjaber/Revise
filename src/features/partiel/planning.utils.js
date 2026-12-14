@@ -61,7 +61,7 @@ export function blocksOf([ws, we]) {
   return out;
 }
 
-const FALLBACK_DEADLINE = { bas: "2026-12-07", sn: "2026-12-07", bases2: "2026-12-09", calc1: "2026-12-14", algo1: "2026-12-17" };
+const FALLBACK_DEADLINE = { bas: "2027-01-05", sn: "2027-01-04", bases2: "2027-01-04", calc1: "2027-01-04", algo1: "2027-01-05" };
 
 // Créneaux de l'EDT marqués « contrôle continu » (case CC du créneau) pour une matière : ce sont les vrais horaires.
 const ccSlots = (m) => (D.edt?.events || []).filter((e) => e.cc && !e.cancelled && e.m === m && e.d >= "2026-12-01" && e.d <= CUTOFF);

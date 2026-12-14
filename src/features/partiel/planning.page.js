@@ -110,7 +110,7 @@ export function planningPage() {
     $("sl-add")?.addEventListener("click", () => {
       const slot = { kind: $("sl-kind").value, date: $("sl-date").value, s: $("sl-s").value, e: $("sl-e").value, rep: $("sl-rep").value, label: $("sl-label").value.trim() };
       if (!slot.date || !slot.s || !slot.e) { $("sl-err").textContent = "Renseigne la date et les deux heures."; return; }
-      if (slot.date < "2026-11-30" || slot.date > CUTOFF) { $("sl-err").textContent = "Choisis une date entre le 30 novembre et le 17 décembre."; return; }
+      if (slot.date < "2026-11-30" || slot.date > CUTOFF) { $("sl-err").textContent = "Choisis une date entre le 30 novembre et le 5 janvier."; return; }
       if (toMin(slot.e) <= toMin(slot.s)) { $("sl-err").textContent = "L'heure de fin doit être après l'heure de début."; return; }
       addSlot(slot); rerender();
     });

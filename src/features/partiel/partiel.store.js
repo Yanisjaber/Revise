@@ -46,3 +46,11 @@ export function migrateLegacy() {
   if (n) flush();
   return n;
 }
+
+// ── Onglet « Matières » (cours refaits par thème) ──
+//   cours:<id cours>    -> { reads, a: {question: [r1,r2,r3]}, ex: {exercice: 0|1|2} }   progression d'un cours (voir cours.logic.js)
+//   eval:<matière>:<n>  -> { note: 0..20 }                                               note d'une évaluation blanche (saisie à la main)
+export const loadCoursState = (id) => { const e = area()["cours:" + id]; return e && !e.del && e.v ? e.v : null; };
+export function saveCoursState(id, st) { put("cours:" + id, st); flush(); }
+export const loadEvalNote = (m, n) => { const e = area()[`eval:${m}:${n}`]; return e && !e.del && e.v ? e.v.note : null; };
+export function setEvalNote(m, n, note) { if (note === null || note === undefined) drop(`eval:${m}:${n}`); else put(`eval:${m}:${n}`, { note }); flush(); }

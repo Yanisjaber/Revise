@@ -3,7 +3,7 @@
 // ok = date confirmée par un mail ; sinon "à confirmer".
 
 // Pour l'instant on ne révise que jusqu'à cette date : tout ce qui est après (janvier) est ignoré.
-export const CUTOFF = "2026-12-17";
+export const CUTOFF = "2027-01-05";
 
 export const MATS = {
   algo1:  { nom: "Algorithmique 1",      court: "Algo 1", c: "#34a56f" },
