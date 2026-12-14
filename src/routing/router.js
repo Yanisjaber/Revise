@@ -39,7 +39,7 @@ function isTopLevel(p) {
   if (!p.length) return true;
   if (["edt", "cal", "todos", "notes", "compte", "archives"].includes(p[0])) return true;
   if (["elo", "qcm", "eval", "cards"].includes(p[0]) && !p[1]) return true;
-  if (p[0] === "partiel" && !p[2]) return true;
+  if (p[0] === "partiel") return true; // ses pages ont leur propre fil d'Ariane
   if (p[0] === "m" && p[1]) return true;
   return false;
 }

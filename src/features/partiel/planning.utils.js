@@ -1,20 +1,18 @@
 import { D } from "../../core/services/app-data.js";
 import { edtOf, toMin } from "../edt/edt.utils.js";
 import { freezeSessions, loadDone, loadFrozen } from "./partiel.store.js";
-import { CUTOFF, FIRST_DAY, MODES, START_DAY, PROGRAMMES, SAVOIRS, TOPIC_SEANCES, WORKLOAD } from "./partiel.data.js";
-import { BASES2 } from "./bases2.content.js";
+import { CUTOFF, FIRST_DAY, MODES, NO_REVISION, START_DAY, PROGRAMMES, WORKLOAD } from "./partiel.data.js";
+import { COURS } from "./cours.registry.js";
 import { slotsOn } from "./planning.slots.js";
 
-// Génère TOUTES les sessions de révision : on remplit chaque jour, de 8h15 à 22h, dans les trous de
-// l'emploi du temps (jamais sur un cours, marge de 15 min), hors pause repas, hors contrôles, hors
-// créneaux « je ne peux pas » (et seulement dans les « je peux » quand il y en a).
+// Génère les sessions de révision : UNIQUEMENT dans les zones « je peux réviser » saisies par l'utilisateur (aucune zone
+// = aucune session ce jour-là), dans les trous de l'emploi du temps (jamais sur un cours, marge de 15 min), hors
+// contrôles, hors créneaux « je ne peux pas ».
 // Sessions de 1h30 en général, jusqu'à 2h si besoin, 15 min de pause entre deux, plus courtes si le trou est petit.
-// La matière de chaque session est choisie par tourniquet pondéré par la charge de travail (WORKLOAD, nombre de séances au programme) ; une matière n'est plus révisée après son contrôle. Rien ici ne dépend de tes notes
-// de maîtrise ni de tes cases cochées : le planning reste identique tant que l'EDT et tes créneaux ne changent pas.
+// La matière de chaque session est choisie par tourniquet pondéré par la charge de travail (WORKLOAD, nombre de séances au programme) ; une matière n'est plus révisée après son contrôle. Rien ici ne dépend de tes cases cochées : le planning reste identique tant que l'EDT et tes créneaux ne changent pas.
 export const DAY_START = 8 * 60 + 15, DAY_END = 22 * 60;
-export const LUNCH = [12 * 60, 13 * 60 + 30]; // pause repas, tous les jours : 12h-13h30
 const MARGIN = 15, BREAK = 15, MIN_SESSION = 30, PREFERRED = 90, MAX_SESSION = 120;
-const MAX_DAY_MIN = 13 * 60; // plafond de révision par jour : 13 h = pratiquement toute la plage 8h15-22h (hors repas et pauses), les soirs sont remplis (on garde les premières sessions si jamais le plafond est atteint)
+const MAX_DAY_MIN = 13 * 60; // plafond de révision par jour : 13 h = pratiquement toute la plage 8h15-22h (hors pauses), les soirs sont remplis (on garde les premières sessions si jamais le plafond est atteint)
 
 export const hm = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 const addDays = (iso, n) => { const [y, m, d] = iso.split("-").map(Number); const t = new Date(y, m - 1, d + n); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
@@ -27,8 +25,8 @@ export function busyOf(iso, events = edtOf(iso)) {
   const mine = slotsOn(iso);
   for (const x of mine) if (x.kind === "no") out.push([toMin(x.s), toMin(x.e)]);
   const yes = mine.filter((x) => x.kind === "yes").map((x) => [toMin(x.s), toMin(x.e)]).sort((a, b) => a[0] - b[0]);
-  if (yes.length) { let cur = 0; for (const [ys, ye] of yes) { if (ys > cur) out.push([cur, ys]); cur = Math.max(cur, ye); } out.push([cur, 24 * 60]); }
-  out.push(LUNCH);
+  // Les sessions ne vont QUE dans les zones « je peux réviser » : tout le reste du jour est fermé (aucune zone = aucune session).
+  let cur = 0; for (const [ys, ye] of yes) { if (ys > cur) out.push([cur, ys]); cur = Math.max(cur, ye); } out.push([cur, 24 * 60]);
   return out.sort((a, b) => a[0] - b[0]);
 }
 
@@ -72,18 +70,11 @@ export function deadlineOf(m) {
   ccSlots(m).forEach((e) => ds.push(e.d));
   return ds.length ? ds.sort()[0] : FALLBACK_DEADLINE[m];
 }
-// Thèmes à tourner pour chaque matière : groupes de SAVOIRS, sinon le programme (ex. Math1-bases2).
-const topicsOf = (m) => {
-  const g = SAVOIRS[m] || [];
-  if (g.length >= 4) return g.map((x) => x.g.replace(/\s*\([^)]*\)\s*$/, "")); // assez de groupes : un thème par groupe
-  if (g.length) return g.flatMap((x) => x.items); // peu de groupes (ex. Sciences du numérique) : un thème par point
-  return PROGRAMMES[m].contenu;
-};
+// Thèmes à tourner pour chaque matière : ses cours de l'onglet Matières, dans l'ordre.
+const topicsOf = (m) => COURS[m].map((c) => c.titre);
+const courseId = (m, titre) => COURS[m].find((c) => c.titre === titre)?.id;
 
 const dayBefore = (iso, n = 1) => addDays(iso, -n);
-// Le thème a-t-il au moins une séance rédigée dans l'app ? (sinon la session n'a pas de cours à afficher)
-const hasContent = (m, topic) => m === "bases2" ? !!BASES2.cours[topic] : (TOPIC_SEANCES[`${m}:${topic}`] || []).some((sid) => { const x = D.content?.[m]?.seances?.find((q) => q.id === sid); return !!(x && x.contenu && x.contenu.replace(/<[^>]+>/g, "").trim()); });
-
 // Répartition « intelligente » :
 //  - on fabrique d'abord TOUS les trous (sessions) de la période, puis on décide quelle matière va dans chacun ;
 //  - chaque matière a un besoin en heures proportionnel à son contenu (WORKLOAD) ;
@@ -105,12 +96,18 @@ export function buildSessions(getEvents = edtOf) {
   const now = new Date(), pad = (n) => String(n).padStart(2, "0");
   const todayIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`, nowMin = now.getHours() * 60 + now.getMinutes();
   const isPast = (x) => x.iso < todayIso || (x.iso === todayIso && x.e <= nowMin);
-  const frozen = loadFrozen();
+  // Une session figée n'est gardée que si elle est encore dans une zone « je peux réviser » (ou si elle est terminée) :
+  // une zone supprimée emporte donc ses sessions, même déjà passées.
+  const doneNow = loadDone(), zones = slotsOn;
+  const inZone = (f) => zones(f.iso).some((x) => x.kind === "yes" && f.s >= toMin(x.s) && f.e <= toMin(x.e));
+  const frozen = loadFrozen().filter((f) => doneNow[f.id] || inZone(f));
   const frozenIds = new Set(frozen.map((x) => x.id));
   const last = frozen.reduce((a, x) => (!a || x.iso > a.iso || (x.iso === a.iso && x.e > a.e) ? x : a), null);
   const frozenMin = {}; frozen.forEach((x) => { frozenMin[x.iso] = (frozenMin[x.iso] || 0) + (x.e - x.s); });
   const blocks = [];
-  for (let iso = last && last.iso > FIRST_DAY ? last.iso : FIRST_DAY; iso <= CUTOFF; iso = addDays(iso, 1)) {
+  const firstDay = todayIso > FIRST_DAY ? todayIso : FIRST_DAY; // on planifie à partir d'aujourd'hui
+  for (let iso = last && last.iso > firstDay ? last.iso : firstDay; iso <= CUTOFF; iso = addDays(iso, 1)) {
+    if (NO_REVISION.includes(iso)) continue;
     let total = frozenMin[iso] || 0;
     for (const win of freeWindows(iso, getEvents(iso), dayEndOf(iso))) for (const [s, e] of blocksOf(win)) { if (last && iso === last.iso && s < last.e) continue; if (total + (e - s) > MAX_DAY_MIN) continue; total += e - s; blocks.push({ iso, s, e, len: e - s }); }
   }
@@ -154,7 +151,7 @@ export function buildSessions(getEvents = edtOf) {
     const natural = Math.min(pass, MODES.length - 1);
     const mode = pass === 0 ? natural : b.iso === dayBefore(dl[pick]) ? 2 : b.iso === dayBefore(dl[pick], 2) ? 1 : natural; // veille : QCM + cartes ; avant-veille : exercices (jamais sur un thème pas encore relu)
     const label = pass < MODES.length || mode !== natural ? MODES[mode] : `révision libre (tour ${pass + 1})`;
-    sessions.push({ id: `r:${b.iso}:${hm(b.s)}:${pick}`, noContent: !hasContent(pick, topics[n % topics.length]), iso: b.iso, s: b.s, e: b.e, m: pick, topic: topics[n % topics.length], pass, mode, t: `${topics[n % topics.length]} — ${label}` });
+    sessions.push({ id: `r:${b.iso}:${hm(b.s)}:${pick}`, noContent: false, cid: courseId(pick, topics[n % topics.length]), iso: b.iso, s: b.s, e: b.e, m: pick, topic: topics[n % topics.length], pass, mode, t: `${topics[n % topics.length]} — ${label}` });
   });
   freezeSessions(sessions.filter((x) => !frozenIds.has(x.id) && isPast(x)));
   return { sessions, left: [] };

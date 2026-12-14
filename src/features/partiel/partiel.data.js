@@ -52,6 +52,9 @@ export const PROGRAMMES = {
 // Première journée du planning généré (le planning remplit ensuite tous les jours jusqu'à CUTOFF).
 export const FIRST_DAY = "2026-12-02";
 
+// Jours sans session de révision (demande de Yanis).
+export const NO_REVISION = ["2027-01-04"];
+
 // Première journée de révision d'une matière (par défaut FIRST_DAY). Algo 1 : seulement à partir du 11 déc.
 export const START_DAY = { algo1: "2026-12-11" };
 
@@ -62,8 +65,8 @@ export const START_DAY = { algo1: "2026-12-11" };
 //   bases2 : 3 chapitres de cours + 3 feuilles de TD fournis par Yanis = 6      algo1 : réduit à 7 sur demande de Yanis (10 séances dans l'app)
 export const WORKLOAD = { algo1: 7, bas: 11, sn: 8, bases2: 6, calc1: 10 };
 
-// Façons de travailler un thème, dans l'ordre des tours successifs.
-export const MODES = ["relire le cours + faire la fiche", "refaire les exercices de TD / TP", "QCM + flashcards", "à blanc, chronométré"];
+// Façons de travailler un cours de l'onglet Matières, dans l'ordre des tours successifs.
+export const MODES = ["lire le cours + contrôles de compréhension", "faire les exercices", "refaire les questions ratées", "évaluation blanche"];
 
 // Ce qu'il reste à demander ou confirmer.
 export const QUESTIONS = [
@@ -435,12 +438,6 @@ export const SESSION_ONLY = {
   ],
 };
 
-export const RATES = [
-  { v: 0, t: "Pas vu" },
-  { v: 1, t: "Fragile" },
-  { v: 2, t: "Presque" },
-  { v: 3, t: "Maîtrisé" },
-];
 
 
 // Séances de l'app (cours, exercices, QCM, cartes) qui servent à réviser chaque thème : "matière:thème" -> ids de séance.

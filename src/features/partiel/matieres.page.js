@@ -26,7 +26,7 @@ export function matieresPage() {
       <div class="muted" style="margin-top:8px">${list.length} cours · ${ready} rédigé${ready > 1 ? "s" : ""}</div>
       <div class="small" style="margin-top:6px">${fait ? `${fait} cours commencé${fait > 1 ? "s" : ""} côté exercices` : "Pas encore commencé"}</div></a>`;
   });
-  return { html: `<p class="muted">Chaque matière est découpée en cours. Un cours = le cours, 3 contrôles de compréhension, puis des exercices. À la fin de la matière : 3 évaluations blanches de 1h30.</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${cards.join("")}</div>` };
+  return { html: `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${cards.join("")}</div>` };
 }
 
 // ── Une matière : ses cours et ses évaluations ──
