@@ -67,7 +67,7 @@ export function matierePage(m) {
 
 // ── Un cours ──
 const SECTIONS = [["cours", "1 · Cours"], ["comprehension", "2 · Compréhension"], ["exercices", "3 · S'exercer"]];
-const ui = { last: null }; // dernière réponse donnée (pour afficher la correction avant la question suivante)
+const ui = { last: null, open: new Set(), hints: new Set(), cor: new Set() }; // dernière réponse donnée (pour afficher la correction avant la question suivante)
 
 export function coursPage(m, cid, sec = "cours") {
   const meta = findCours(m, cid);
@@ -81,9 +81,11 @@ export function coursPage(m, cid, sec = "cours") {
       let st = stateOf(cid);
       const save = () => { saveCoursState(cid, st); draw(); };
       const draw = () => { const y = window.scrollY; root.className = ""; root.innerHTML = view(m, course, st, sec); renderMath(root); if (sec === "cours") window.scrollTo(0, y); };
+      root.addEventListener("toggle", (e) => { const d = e.target; if (d.dataset && d.dataset.ex) (d.open ? ui.open.add(d.dataset.ex) : ui.open.delete(d.dataset.ex)); else if (d.dataset && d.dataset.cor) (d.open ? ui.cor.add(d.dataset.cor) : ui.cor.delete(d.dataset.cor)); }, true);
       root.onclick = (e) => {
         const b = e.target.closest("[data-act]"); if (!b) return;
         const act = b.dataset.act;
+        if (act === "hint") { e.preventDefault(); const id = b.dataset.e; if (ui.hints.has(id)) ui.hints.delete(id); else { ui.hints.add(id); ui.open.add(id); } draw(); return; }
         if (act === "read") { if (st.reads < L.MAX_READS) { st = { ...st, reads: st.reads + 1 }; save(); } }
         else if (act === "ans") {
           const q = course.controles.find((x) => x.id === b.dataset.q), n = +b.dataset.n, pick = +b.dataset.pick;
@@ -91,7 +93,14 @@ export function coursPage(m, cid, sec = "cours") {
           ui.last = { q: q.id, n, pick }; save();
         }
         else if (act === "next") { ui.last = null; draw(); }
-        else if (act === "grade") { st = { ...st, ex: { ...st.ex, [b.dataset.e]: +b.dataset.g } }; save(); }
+        else if (act === "note") { const v = parseFloat(document.getElementById("note-" + b.dataset.e).value); if (!Number.isNaN(v) && v >= 0 && v <= 10) { st = { ...st, ex: { ...st.ex, [b.dataset.e]: { n: Math.round(v * 2) / 2 } } }; save(); } }
+        else if (act === "copy") {
+          const ex = course.exos.find((x) => x.id === b.dataset.e); if (!ex) return;
+          const txt = promptIA(ex), done = () => { const l = b.textContent; b.textContent = "Copié ✓"; setTimeout(() => { b.textContent = l; }, 1800); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => window.prompt("Copie ce texte :", txt));
+          else window.prompt("Copie ce texte :", txt);
+        }
+        else if (act === "unnote") { const ex = { ...st.ex }; delete ex[b.dataset.e]; st = { ...st, ex }; save(); }
       };
       draw();
     },
@@ -131,6 +140,25 @@ function theorieView(course, st) {
     <button class="btn pri" data-act="read" ${st.reads >= L.MAX_READS ? "disabled" : ""}>${nextLabel}</button></div></div>`;
 }
 
+// Texte brut d'un morceau de HTML (les formules restent en LaTeX \( … \)), pour le coller dans une IA.
+function htmlToText(h) {
+  const d = document.createElement("div");
+  d.innerHTML = String(h).replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|li|div|h\d|tr)>/gi, "$&\n").replace(/<li[^>]*>/gi, "- ");
+  return d.textContent.replace(/\n{3,}/g, "\n\n").trim();
+}
+function promptIA(e) {
+  return `Tu es un correcteur bienveillant mais exigeant. Voici un exercice, son corrigé de référence et ma réponse. Compare ma réponse au corrigé et donne-moi une note sur 10 (résultat juste, démarche complète, rédaction rigoureuse), puis explique en quelques lignes mes erreurs ou oublis. Termine par « NOTE : x/10 ».
+
+# Énoncé
+${htmlToText(e.enonce)}
+
+# Corrigé de référence
+${htmlToText(e.corrige)}
+
+# Ma réponse
+(colle ici ta réponse, ou joins une photo de ta copie)`;
+}
+
 const LET = "ABCDEFGH";
 function comprehensionView(course, st) {
   const blocks = [1, 2, 3].map((n) => {
@@ -157,15 +185,16 @@ function exercicesView(course, st) {
   const ex = course.exemple ? `<div class="card" style="border-left:4px solid var(--ok);margin:14px 0"><b>Exemple rédigé : ${course.exemple.titre}</b><div class="prose" style="margin-top:8px">${course.exemple.enonce}</div>
     <details open style="margin-top:8px"><summary><b>Comment rédiger</b></summary><div class="prose cours-doc">${course.exemple.corrige}</div></details></div>` : "";
   const list = (course.exos || []).map((e, i) => {
-    const g = st.ex[e.id];
-    return `<details class="card" style="margin:10px 0"><summary style="cursor:pointer"><b>Exercice ${i + 1} : ${e.titre}</b> ${e.source ? pill(e.source, "") : pill("entraînement", "gr")} ${g === undefined ? pill("à faire", "gr") : pill(["raté", "en partie", "réussi"][g], ["ko", "wa", "ok"][g])}</summary>
+    const g = st.ex[e.id], nt = L.noteOf(g);
+    const hintOn = ui.hints.has(e.id);
+    return `<details class="card" data-ex="${e.id}" ${ui.open.has(e.id) ? "open" : ""} style="margin:10px 0"><summary style="cursor:pointer">${e.indice ? `<button class="btn sm" style="float:right;min-width:34px;font-weight:700" data-act="hint" data-e="${e.id}" title="${hintOn ? "Masquer l'indice" : "Afficher l'indice"}" aria-label="Indice" aria-expanded="${hintOn}">${hintOn ? "−" : "+"}</button>` : ""}<b>Exercice ${i + 1} : ${e.titre}</b> ${e.source ? pill(e.source, "") : pill("entraînement", "gr")} ${nt === undefined ? pill("à faire", "gr") : pill(`${nt}/10`, nt >= 7 ? "ok" : nt >= 5 ? "wa" : "ko")}</summary>
       <div class="prose" style="margin-top:8px">${e.enonce}</div>
-      ${e.indice ? `<details><summary>Indice</summary><div class="prose">${e.indice}</div></details>` : ""}
-      <details><summary>Voir le corrigé (cherche d'abord seul)</summary><div class="prose">${e.corrige}</div></details>
-      <div class="row" style="margin-top:10px"><span class="small muted">Comment ça s'est passé ?</span>${["Raté", "En partie", "Réussi"].map((l, k) => `<button class="btn sm ${g === k ? "pri" : ""}" data-act="grade" data-e="${e.id}" data-g="${k}">${l}</button>`).join("")}</div></details>`;
+      ${e.indice && hintOn ? `<div class="card" style="margin:8px 0;border-left:4px solid var(--acc)"><b class="small">💡 Indice</b><div class="prose">${e.indice}</div></div>` : ""}
+      <details data-cor="${e.id}" ${ui.cor.has(e.id) ? "open" : ""}><summary>Voir le corrigé (cherche d'abord seul)</summary><div class="prose">${e.corrige}</div></details>
+      <div class="row" style="margin-top:10px;align-items:center;flex-wrap:wrap"><span class="small muted">Ma note sur 10 (après comparaison avec le corrigé) :</span><input type="number" min="0" max="10" step="0.5" id="note-${e.id}" value="${nt ?? ""}" style="width:80px"><button class="btn sm pri" data-act="note" data-e="${e.id}">Enregistrer</button><button class="btn sm" data-act="copy" data-e="${e.id}" title="Copie l'énoncé, le corrigé et une consigne de notation, à coller dans une IA avec ta réponse">📋 Copier pour l'IA</button>${nt !== undefined ? `${pill(`${nt}/10`, nt >= 7 ? "ok" : nt >= 5 ? "wa" : "ko")}<button class="btn ghost sm" data-act="unnote" data-e="${e.id}">Effacer</button>` : ""}</div></details>`;
   }).join("");
   const sc = L.exerciseScore(course, st), n = L.exosAnswered(course, st), tot = (course.exos || []).length;
-  return `${ex}<div class="card"><b>Note d'exercice : ${sc === null ? `— (${n}/${tot} faits)` : sc + "/100"}</b><div class="small muted">Réussi = 100 %, en partie = 50 %, raté = 0. Les exercices pas encore faits comptent 0. Il faut, pour chaque cours, avoir fait au moins ${L.minDone(course)} exercice(s) sur ${tot} et avoir au moins ${L.MIN_EXO}/100 : c'est ce qui débloque les évaluations blanches de la matière.</div></div>${list}`;
+  return `${ex}<div class="card"><b>Note d'exercice : ${sc === null ? `— (${n}/${tot} faits)` : sc + "/100"}</b><div class="small muted">Tu notes chaque exercice sur 10 après l'avoir comparé au corrigé (toi-même ou avec une IA) ; la note du cours est la moyenne ramenée sur 100. Les exercices pas encore notés comptent 0. Il faut, pour chaque cours, avoir fait au moins ${L.minDone(course)} exercice(s) sur ${tot} et avoir au moins ${L.MIN_EXO}/100 : c'est ce qui débloque les évaluations blanches de la matière.</div></div>${list}`;
 }
 
 // ── Évaluation blanche (par matière) : sujet, chrono 1h30, note /20 saisie à la main ──

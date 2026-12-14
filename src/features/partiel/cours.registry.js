@@ -44,15 +44,35 @@ export const COURS = {
 
 export const findCours = (m, id) => (COURS[m] || []).find((c) => c.id === id);
 
+// Le contenu (cours, évaluations, corrigés) est lu dans la base (table partiel_contenu, voir supabase/schema_partiel_contenu.sql)
+// quand l'utilisateur est connecté ; sinon, ou si la ligne manque, on retombe sur les modules du dépôt.
+const dbRows = {};
+async function fromDb(kind, key, col) {
+  const { sync } = await import("../../core/services/store.js");
+  if (!sync.client || !sync.user) return null;
+  const ck = kind + ":" + key; if (dbRows[ck] !== undefined) return dbRows[ck];
+  try {
+    let q = sync.client.from("partiel_contenu").select("id,ordre,data").eq("kind", kind);
+    q = col === "matiere" ? q.eq("matiere", key).order("ordre") : q.eq("id", key);
+    const { data, error } = await q;
+    if (error || !data || !data.length) return null;   // pas mis en cache : on réessaiera
+    return (dbRows[ck] = data);
+  } catch (e) { return null; }
+}
+
 const cache = {};
 // Charge le contenu d'un cours (null si pas encore rédigé).
 export async function loadCours(m, id) {
   const meta = findCours(m, id);
   if (!meta || !meta.load) return null;
-  if (!cache[id]) cache[id] = (await meta.load()).default;
+  if (!cache[id]) { const rows = await fromDb("cours", id, "id"); cache[id] = rows ? rows[0].data : (await meta.load()).default; }
   const mod = cache[id], td = meta.td ? tdExos(m, meta.td) : [];
-  return { ...meta, ...mod, exos: [...td, ...(mod.exos || [])] };
+  return { ...meta, ...mod, titre: meta.titre, exos: [...td, ...(mod.exos || [])] };
 }
 
-// Évaluations blanches d'une matière (3 sujets de 1h30) : src/features/partiel/evals/<matière>.js, absent = à venir.
-export const loadEvals = async (m) => { try { return (await import(`./evals/${m}.js`)).default; } catch (e) { return null; } };
+// Évaluations blanches d'une matière (3 sujets de 1h30) : base (partiel_contenu) ou, à défaut, src/features/partiel/evals/<matière>.js. Absent = à venir.
+export const loadEvals = async (m) => {
+  const rows = await fromDb("eval", m, "matiere");
+  if (rows) return rows.map((r) => r.data);
+  try { return (await import(`./evals/${m}.js`)).default; } catch (e) { return null; }
+};

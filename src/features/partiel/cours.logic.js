@@ -1,6 +1,6 @@
 // Règles de progression d'un cours de l'onglet « Matières » (aucun accès au navigateur : testable avec node).
 //
-// État d'un cours : { reads: 0..3, a: { <id question>: [r1, r2, r3] }, ex: { <id exercice>: 0 | 1 | 2 } }
+// État d'un cours : { reads: 0..3, a: { <id question>: [r1, r2, r3] }, ex: { <id exercice>: { n: note sur 10 } } }   (anciennes valeurs 0 | 1 | 2 = raté | en partie | réussi, lues comme 0 | 5 | 10)
 //   reads : nombre de lectures du cours (la 1re lecture, puis 2 relectures)
 //   a     : réponses aux contrôles de compréhension ; true = juste, false = faux OU « je ne sais pas »
 //   ex    : auto-évaluation d'un exercice : 0 raté, 1 en partie, 2 réussi
@@ -39,14 +39,16 @@ export function comprehension(course, st) {
   return Math.round((100 * total) / qs.length);
 }
 
+// Note sur 10 d'un exercice (undefined = pas encore noté). Accepte l'ancien format 0 | 1 | 2.
+export const noteOf = (v) => (v === undefined || v === null ? undefined : typeof v === "number" ? v * 5 : v.n);
 export const exosAnswered = (course, st) => (course.exos || []).filter((e) => st.ex[e.id] !== undefined).length;
 export const exosDone = (course, st) => (course.exos || []).length > 0 && exosAnswered(course, st) === course.exos.length;
-// Note d'exercice sur 100 : les exercices pas encore faits comptent 0. Réussi = 100 %, en partie = 50 %, raté = 0.
+// Note d'exercice sur 100 : les exercices pas encore faits comptent 0. Chaque exercice est noté sur 10 par l'étudiant ; note du cours = moyenne ramenée sur 100.
 export const MIN_EXO = 60; // note d'exercice minimale pour qu'un cours compte comme « fini » (débloque les évaluations)
 export function exerciseScore(course, st) {
   const xs = course.exos || [];
   if (!xs.length || exosAnswered(course, st) === 0) return null;
-  return Math.round((100 * xs.reduce((a, e) => a + (st.ex[e.id] ?? 0) / 2, 0)) / xs.length);
+  return Math.round((100 * xs.reduce((a, e) => a + (noteOf(st.ex[e.id]) ?? 0) / 10, 0)) / xs.length);
 }
 
 // Un cours est « fini » quand sa note d'exercice atteint le minimum (c'est ce qui débloque les évaluations de la matière).
