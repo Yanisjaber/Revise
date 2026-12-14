@@ -1,5 +1,6 @@
 // Cours « Calculabilité et décidabilité » (SN, cours 7). Source (jamais modifiée) : sn cm-9-mx53ntur.
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/sn-7.js";
 const r = String.raw;
 
 // Dominos du PCP et solution D3, D2, D1.
@@ -126,7 +127,7 @@ const cours = r`
 <li><b>Jeu de la vie</b> : survie à 2 ou 3, naissance à 3 ; atteignabilité indécidable en général, mais décidable pour une configuration précise (Block stable).</li></ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Dans le PCP, une « solution » est…", c: ["une liste d'indices de dominos (K ≥ 1) donnant le même mot en haut et en bas", "un seul domino", "une liste vide", "un mot de longueur nulle"], r: 0, e: "On exclut la solution vide ; chaque domino peut être réutilisé." },
   { id: "q2", q: "Pourquoi [(v, vr), (r, rv)] n'a-t-il aucune solution ?", c: ["il manque une lettre", "à chaque domino le bas est plus long que le haut : jamais d'égalité", "il y a trop de dominos", "v et r sont identiques"], r: 1, e: "Le bas reste toujours strictement plus long." },
   { id: "q3", q: "Pour [(rv, vr), (r, rv)], par quel domino faut-il commencer et pourquoi n'y a-t-il pas de solution ?", c: ["(rv, vr) : r contre v convient", "(r, rv) ; le bas est rallongé et (rv, vr) ne compense jamais la différence", "n'importe lequel", "impossible de commencer"], r: 1, e: "(rv, vr) a des premières lettres différentes (r contre v), donc on commence par (r, rv)." },
@@ -144,7 +145,7 @@ const controles = rotate([
   { id: "q15", q: "La conjecture de Goldbach est-elle un problème indécidable ?", c: ["oui, prouvé", "non : elle est irrésolue (ni prouvée ni réfutée), ce n'est pas un résultat d'indécidabilité", "oui car infinie", "c'est un théorème"], r: 1, e: "Un problème irrésolu peut se révéler indécidable, mais ce n'est pas établi." },
   { id: "q16", q: "Règle du jeu de la vie : une cellule morte devient vivante si…", c: ["elle a 2 voisines vivantes", "elle a exactement 3 voisines vivantes", "elle a au moins 1 voisine", "elle a 8 voisines"], r: 1, e: "Une cellule vivante survit avec 2 ou 3 voisines ; sinon elle meurt." },
   { id: "q17", q: "Un Block (carré de 4 cellules) du jeu de la vie : sa stabilité est-elle décidable ?", c: ["non, l'atteignabilité est indécidable", "oui : on calcule la génération suivante (3 voisines pour chaque cellule vivante, 1 ou 2 pour les mortes voisines)", "cela dépend de la grille", "impossible à savoir"], r: 1, e: "L'indécidabilité vaut pour n'importe quelle configuration en général, pas pour une configuration précise." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Étudier une instance du PCP et un cas du jeu de la vie",

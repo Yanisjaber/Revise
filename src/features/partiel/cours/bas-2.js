@@ -1,5 +1,6 @@
 // Cours « Shell : commandes, métacaractères et redirections » (BAS, cours 2). Sources (jamais modifiées) : bas cm-2, td-1, tp-1 (début).
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/bas-2.js";
 const r = String.raw;
 
 // Trois flux d'un processus : stdin, stdout, stderr.
@@ -122,7 +123,7 @@ $x 5 $x \* \*</code></pre>Entre <code>'</code> : <code>$x</code> reste tel quel.
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Dans la syntaxe d'une commande, que signifient des crochets [ ] autour d'un terme ?", c: ["il est obligatoire", "il est facultatif", "il doit être répété", "il est interdit"], r: 1, e: "Crochets : facultatif. Sans crochets : obligatoire. Le trois points indique la répétition, la barre | un choix exclusif." },
   { id: "q2", q: "Que signifie [-a|-b] dans une syntaxe ?", c: ["on peut utiliser -ab", "on peut ne rien mettre, ou -a, ou -b, mais pas les deux", "il faut -a et -b", "il faut -a ou -b obligatoirement"], r: 1, e: "Les crochets rendent le tout facultatif ; la barre | interdit de combiner les deux." },
   { id: "q3", q: "Qui remplace le motif *.jpg par la liste de fichiers ?", c: ["la commande rm", "le shell, avant de lancer la commande", "le système de fichiers", "le noyau"], r: 1, e: "Le shell développe les métacaractères puis passe la liste à la commande." },
@@ -138,7 +139,7 @@ const controles = rotate([
   { id: "q13", q: "Quel est l'effet de cat fich.txt | grep 'e' | wc -l ?", c: ["affiche les lignes avec e", "compte les lignes de fich.txt contenant au moins un e", "compte les fichiers", "affiche le nombre de caractères"], r: 1, e: "grep filtre les lignes contenant e ; wc -l compte les lignes reçues." },
   { id: "q14", q: "Différence entre grep 'e' `ls` et ls | grep 'e' ?", c: ["aucune", "le premier cherche e dans le contenu des fichiers, le second filtre les noms qui contiennent e", "le premier filtre les noms, le second le contenu", "le premier est une erreur"], r: 1, e: "La capture transforme la liste des noms en paramètres de grep (donc contenu). Le pipe envoie les noms comme données à filtrer." },
   { id: "q15", q: "Pourquoi echo `ls` > o.txt écrit-il tous les noms sur une ligne ?", c: ["parce que echo est lent", "car la capture transforme les sauts de ligne en espaces", "car ls trie les noms", "car > concatène"], r: 1, e: "La capture remplace les sauts de ligne par des espaces ; echo écrit alors tout sur une ligne. ls > o.txt écrit un nom par ligne." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Prédire ce que reçoit la commande et où va le résultat",

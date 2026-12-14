@@ -1,5 +1,6 @@
 // Cours « Systèmes d'exploitation et bases d'Unix » (BAS, cours 1). Source (jamais modifiée) : bas cm-1.
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/bas-1.js";
 const r = String.raw;
 
 // Pile : programmes → appels système → services du noyau → matériel, avec la frontière user / kernel.
@@ -161,7 +162,7 @@ ln -s REP1/f2 f5          # lien symbolique : ls -l f5  →  lrwxrwxrwx ... f5 -
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Quel est le rôle d'un système d'exploitation ?", c: ["il remplace le matériel", "il facilite l'utilisation de l'ordinateur en s'intercalant entre programmes et matériel et en offrant des services", "il compile les programmes", "il stocke uniquement les fichiers"], r: 1, e: "Le SE est un intermédiaire obligé : il présente une machine virtuelle simplifiée (abstraction du matériel)." },
   { id: "q2", q: "Qu'est-ce qu'un processus ?", c: ["un fichier exécutable sur le disque", "une exécution d'un code sous le contrôle du SE", "un composant du processeur", "un type de périphérique"], r: 1, e: "Le programme est statique (fichier) ; le processus est ce programme en train de s'exécuter. Deux lancements = deux processus." },
   { id: "q3", q: "Que fait le bootstrap ?", c: ["il compile le noyau", "il charge le noyau en mémoire depuis un disque au démarrage puis initialise le système", "il gère les droits d'accès", "il exécute les scripts shell"], r: 1, e: "Code exécuté automatiquement au démarrage : charge le noyau en mémoire centrale puis initialise le système." },
@@ -177,7 +178,7 @@ const controles = rotate([
   { id: "q13", q: "Que faut-il pour supprimer un fichier ?", c: ["le droit w sur le fichier", "le droit w sur le répertoire qui le contient", "le droit x sur le fichier", "le droit r sur le répertoire"], r: 1, e: "C'est le répertoire qui est modifié par la suppression : le droit w sur le répertoire est requis." },
   { id: "q14", q: "Que signifie -rw-r--r-- ?", c: ["répertoire, tous les droits", "fichier ordinaire : propriétaire lit et écrit, groupe et autres lisent seulement", "lien symbolique exécutable", "fichier exécutable par tous"], r: 1, e: "- = fichier ordinaire ; rw- pour u ; r-- pour g ; r-- pour o. Personne ne l'exécute." },
   { id: "q15", q: "Que se passe-t-il si on efface le fichier f2 visé par le lien symbolique f5 ?", c: ["f5 est effacé aussi", "f5 pointe dans le vide ; avec un lien physique, le fichier aurait survécu", "f2 revient automatiquement", "rien"], r: 1, e: "Un lien symbolique contient seulement un chemin : sans cible il pointe dans le vide. Un lien physique est un second nom du même fichier, qui survit." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Du clic dans le shell au disque : suivre une commande de bout en bout",

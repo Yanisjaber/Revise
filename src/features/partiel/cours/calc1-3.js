@@ -1,5 +1,6 @@
 // Cours « Image, injection, surjection, bijection » (Math1-calc1, cours 3). Sources (jamais modifiées) : calc1 cm-3 et td-3.
-import { plot, rotate } from "./_kit.js";
+import { plot, rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/calc1-3.js";
 const r = String.raw;
 
 // Petit schéma « flèches entre deux ensembles ». A et B = listes d'étiquettes ; pairs = [indice dans A, indice dans B].
@@ -132,7 +133,7 @@ ${plot({
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Que signifie « \\(x\\) est un antécédent de \\(y\\) par \\(f\\) » ?", c: ["\\(f(y)=x\\)", "\\(f(x)=y\\)", "\\(x=y\\)", "\\(f'(x)=y\\)"], r: 1, e: "Un antécédent de \\(y\\) est un \\(x\\) <b>qui a pour image</b> \\(y\\) : \\(f(x)=y\\). Pour les trouver, on résout cette équation en \\(x\\)." },
   { id: "q2", q: "\\(f(x)=x^2\\) de \\(\\mathbb{R}\\) dans \\(\\mathbb{R}\\). Que peut-on dire ?", c: ["injective et surjective", "injective mais pas surjective", "ni injective ni surjective", "surjective mais pas injective"], r: 2, e: "Pas injective (\\(f(-2)=f(2)\\)) et pas surjective (\\(-1\\) n'a pas d'antécédent)." },
   { id: "q3", q: "Comment réfute-t-on l'injectivité de \\(f\\) ?", c: ["en trouvant un \\(y\\) sans antécédent", "en trouvant deux \\(x\\) différents ayant la même image", "en calculant la dérivée", "en trouvant un \\(x\\) sans image"], r: 1, e: "Injective : « pas de doublon ». Un contre-exemple est donc deux valeurs \\(x\\ne x'\\) avec \\(f(x)=f(x')\\). L'option A réfute la surjectivité." },
@@ -148,7 +149,7 @@ const controles = rotate([
   { id: "q13", q: "Pour deux ensembles finis \\(E,F\\) et \\(f:E\\to F\\) injective, on a…", c: ["\\(|E|\\ge|F|\\)", "\\(|E|\\le|F|\\)", "\\(|E|=|F|\\)", "aucune relation"], r: 1, e: "Chaque élément de \\(E\\) a une image distincte dans \\(F\\) : il faut au moins autant de places à l'arrivée. \\(|E|\\le|F|\\)." },
   { id: "q14", q: "Que vaut \\(f^{-1}([0,+\\infty[)\\) pour \\(f(x)=x^2-5x+6\\) ?", c: ["\\([2,3]\\)", "\\(]-\\infty,2]\\cup[3,+\\infty[\\)", "\\(]2,3[\\)", "\\(\\mathbb{R}\\)"], r: 1, e: "On résout \\((x-2)(x-3)\\ge0\\) : un trinôme à coefficient dominant positif est \\(\\ge0\\) à l'extérieur des racines." },
   { id: "q15", q: "Pourquoi \\(f(x)=\\dfrac{2x+1}{x-1}\\) (sur \\(\\mathbb{R}\\setminus\\{1\\}\\)) n'est-elle pas surjective sur \\(\\mathbb{R}\\) ?", c: ["parce qu'elle n'est pas continue", "parce que \\(y=2\\) n'a pas d'antécédent : \\(\\frac{2x+1}{x-1}=2\\) donne \\(1=-2\\), impossible", "parce qu'elle est décroissante", "elle est surjective"], r: 1, e: "\\(2x+1=2(x-1)\\) donne \\(1=-2\\) : impossible. La valeur 2 est la limite en \\(\\pm\\infty\\) mais n'est jamais atteinte. L'image est \\(\\mathbb{R}\\setminus\\{2\\}\\)." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Étudier \\(f(x)=x^2-2x\\) : images et images réciproques",

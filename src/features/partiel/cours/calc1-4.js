@@ -1,5 +1,6 @@
 // Cours « Bijection réciproque, exponentielle et logarithme » (Math1-calc1, cours 4). Sources (jamais modifiées) : calc1 cm-4 et td-4.
-import { plot, rotate } from "./_kit.js";
+import { plot, rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/calc1-4.js";
 const r = String.raw;
 
 const cours = r`
@@ -89,7 +90,7 @@ Si de plus \(f\) est dérivable en \(x_0\in I\) avec <b>\(f'(x_0)\ne0\)</b>, alo
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Quelle est la réciproque de \\(f:\\mathbb{R}\\to\\mathbb{R}\\), \\(f(x)=5-2x\\) ?", c: ["\\(f^{-1}(y)=\\dfrac{y-5}2\\)", "\\(f^{-1}(y)=\\dfrac{5-y}2\\)", "\\(f^{-1}(y)=\\dfrac1{5-2y}\\)", "\\(f^{-1}(y)=2y-5\\)"], r: 1, e: "On résout \\(y=5-2x\\) en \\(x\\) : \\(2x=5-y\\), \\(x=\\frac{5-y}2\\). Ne confonds pas avec \\(\\frac1{f(x)}\\)." },
   { id: "q2", q: "Que représente la droite \\(y=x\\) pour les courbes de \\(f\\) et \\(f^{-1}\\) ?", c: ["un axe de symétrie : les deux courbes sont symétriques par rapport à elle", "une asymptote commune", "leur tangente commune", "elle ne joue aucun rôle"], r: 0, e: "Échanger \\(x\\) et \\(y\\) revient à faire une symétrie par rapport à la première bissectrice \\(y=x\\)." },
   { id: "q3", q: "Quelle est la relation entre \\(f\\) et \\(f^{-1}\\) ?", c: ["\\(f^{-1}(x)=\\dfrac1{f(x)}\\)", "\\(f^{-1}\\big(f(x)\\big)=x\\)", "\\(f^{-1}=-f\\)", "\\(f^{-1}\\circ f=0\\)"], r: 1, e: "\\(f^{-1}\\) défait \\(f\\) : \\(f^{-1}(f(x))=x\\) et \\(f(f^{-1}(y))=y\\). L'exposant \\(-1\\) ne signifie pas « inverse » au sens de \\(\\frac1{\\ }\\)." },
@@ -104,7 +105,7 @@ const controles = rotate([
   { id: "q12", q: "Que vaut \\(e^{\\ln 5}\\) ?", c: ["\\(\\ln(e^5)\\)", "5", "\\(e^5\\)", "1"], r: 1, e: "\\(\\exp\\) et \\(\\ln\\) sont réciproques : \\(e^{\\ln y}=y\\) pour \\(y>0\\). Donc \\(e^{\\ln5}=5\\). (\\(\\ln(e^5)\\) vaut aussi 5, mais c'est l'autre égalité.)" },
   { id: "q13", q: "Quelle est la réciproque de \\(f:\\,]2,+\\infty[\\to\\,]0,+\\infty[\\), \\(f(x)=\\dfrac1{x-2}\\) ?", c: ["\\(f^{-1}(y)=y-2\\)", "\\(f^{-1}(y)=2+\\dfrac1y\\)", "\\(f^{-1}(y)=\\dfrac1y-2\\)", "\\(f^{-1}(y)=\\dfrac1{y+2}\\)"], r: 1, e: "\\(y=\\frac1{x-2}\\iff x-2=\\frac1y\\iff x=2+\\frac1y\\). Pour \\(y>0\\), on a bien \\(x>2\\)." },
   { id: "q14", q: "\\(f(x)=x^3\\) est bijective de \\(\\mathbb{R}\\) sur \\(\\mathbb{R}\\). Sa réciproque \\(\\sqrt[3]{\\ }\\) est dérivable…", c: ["partout sur \\(\\mathbb{R}\\)", "partout sauf en 0", "uniquement en 0", "nulle part"], r: 1, e: "\\(f'(x)=3x^2\\) s'annule en \\(x=0\\), donc \\(f^{-1}\\) n'est pas dérivable en \\(y=f(0)=0\\) (tangente verticale), mais l'est en tout \\(y\\ne0\\)." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Réciproque et dérivée de la réciproque de \\(f(x)=\\dfrac1{x-2}\\)",

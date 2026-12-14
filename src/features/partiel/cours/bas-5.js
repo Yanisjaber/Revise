@@ -1,5 +1,6 @@
 // Cours « Processus, processeur, fichiers et mémoire » (BAS, cours 5). Sources (jamais modifiées) : bas cm-4, cm-6 (= CM5 : inodes, pagination).
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/bas-5.js";
 const r = String.raw;
 
 const COL = { P1: "rgba(96,165,250,.55)", P2: "rgba(34,197,94,.55)", P3: "rgba(245,158,11,.60)" };
@@ -140,7 +141,7 @@ const cours = r`
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Que fait le CPU en boucle ?", c: ["il compile le programme", "il charge la prochaine instruction puis l'exécute", "il attend une interruption", "il écrit sur le disque"], r: 1, e: "Boucle infinie : charger la prochaine instruction (adresse dans le pc), l'exécuter." },
   { id: "q2", q: "Dans le déroulé du cours, pourquoi la boucle se termine-t-elle ?", c: ["parce que le pc revient à 0", "parce que l'état du CPU (r0) change à chaque tour jusqu'à ce que cmp donne Z = 1", "parce que le SE l'interrompt", "parce que jnz est un saut inconditionnel"], r: 1, e: "Une boucle = un saut en arrière + un état qui change : r0 passe de 1 à 2, Z devient 1, jnz ne saute plus." },
   { id: "q3", q: "Qu'est-ce qu'une commutation de contexte ?", c: ["un changement de mode user/kernel", "la sauvegarde de l'état d'un programme (registres, pc, flags) pour le reprendre plus tard", "la compilation d'un programme", "un changement d'écran"], r: 1, e: "L'état d'exécution du CPU est sa mémoire interne ; le SE le sauvegarde en mémoire externe pour pouvoir restaurer le programme." },
@@ -156,7 +157,7 @@ const controles = rotate([
   { id: "q13", q: "Qu'est-ce qu'un répertoire pour le SF Unix ?", c: ["un dossier en mémoire", "un fichier contenant les noms des éléments et leurs numéros d'inodes", "un inode spécial sans données", "un bloc de boot"], r: 1, e: "Les entrées . et .. y figurent toujours." },
   { id: "q14", q: "Que se passe-t-il lors d'un défaut de page ?", c: ["le processus est tué", "le SE charge la page manquante depuis le disque (en remplaçant une victime si besoin) et relance l'instruction", "la MMU ignore l'accès", "le disque est formaté"], r: 1, e: "Pagination à la demande : chercher la page, choisir une victime sauvegardée seulement si modifiée, charger, relancer." },
   { id: "q15", q: "Quelle est la différence entre FIFO et LRU ?", c: ["aucune", "FIFO remplace la page chargée depuis le plus longtemps ; LRU celle dont la dernière utilisation est la plus ancienne", "FIFO remplace au hasard", "LRU est optimal"], r: 1, e: "FIFO regarde la date de chargement, LRU la date de dernier usage. OPT (prochaine référence la plus tardive) est le meilleur mais inapplicable." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Compter les défauts de page : FIFO contre LRU",

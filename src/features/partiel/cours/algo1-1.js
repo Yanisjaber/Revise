@@ -1,5 +1,6 @@
 // Cours « Habitudes d'écriture et tests unitaires » (Algo 1, cours 1). Sources (jamais modifiées) : algo1 cm-1, td-1 (tests), tp-1.
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/algo1-1.js";
 const r = String.raw;
 
 // Liste dessinée en cases, avec les indices i et j qui se rapprochent (balayage de est_palindrome).
@@ -227,7 +228,7 @@ def gauche(point):
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Quel est l'objectif principal du « clean code » ?", c: ["que le code soit joli", "minimiser le coût du changement", "que le code soit le plus rapide possible", "que le code soit le plus court possible"], r: 1, e: "La définition est économique : un logiciel est modifié bien plus souvent qu'il n'est écrit, il faut donc rendre le changement peu coûteux." },
   { id: "q2", q: "Selon les conventions de l'UE, quel est le meilleur nom pour une fonction qui dit si une liste contient des doublons ?", c: ["doublons", "a_doublons", "traiter_liste", "ADoublons"], r: 1, e: "Booléen : préfixe est_ ou a_ ; snake_case ; le nom dit ce que fait la fonction. « doublons » ne dit pas que c'est un booléen." },
   { id: "q3", q: "Que doit exprimer un commentaire ?", c: ["le comment : il paraphrase le code", "le pourquoi : l'intention ou le choix", "uniquement le nom de l'auteur", "rien : les commentaires sont interdits"], r: 1, e: "Un commentaire qui redit la ligne n'ajoute que du texte à maintenir. Il doit expliquer ce que le code ne montre pas : le pourquoi." },
@@ -243,7 +244,7 @@ const controles = rotate([
   { id: "q13", q: "Comment nomme-t-on la fonction de test de est_palindrome ?", c: ["palindrome_test", "test_est_palindrome", "Test()", "verifier"], r: 1, e: "Convention de l'UE : test_<nom de la fonction à tester>." },
   { id: "q14", q: "Pourquoi ne faut-il pas mettre d'effet de bord dans un assert ?", c: ["car ça ralentit le programme", "car python3 -O désactive les assert : l'effet de bord disparaîtrait", "car c'est interdit par la syntaxe", "car assert ne fonctionne pas avec les listes"], r: 1, e: "En mode optimisé les assertions sont supprimées : assert liste.append(5)==None n'ajouterait plus rien. assert sert uniquement à vérifier, jamais à agir." },
   { id: "q15", q: "Peut-on utiliser assert pour valider ce que saisit l'utilisateur ?", c: ["oui, c'est son rôle", "non : assert est réservé au débogage et peut être désactivé", "oui, mais seulement avec des entiers", "oui si on met un message"], r: 1, e: "Les assert ne doivent servir ni à valider des entrées utilisateur ni le contenu de fichiers : ils peuvent disparaître en mode optimisé." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Écrire les jeux de tests de une fonction maximum (boîte noire puis blanche)",

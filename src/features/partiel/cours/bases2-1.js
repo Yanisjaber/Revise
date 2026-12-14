@@ -1,5 +1,6 @@
 // Cours « Logique et raisonnements » (Math1-bases2, cours 1). Sources (jamais modifiées) : bases2 cm-1, cm-2, td-1, polycopié chap. 1, feuille 1.
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/bases2-1.js";
 import { EXOS } from "../bases2.exos.js";
 const r = String.raw;
 
@@ -153,7 +154,7 @@ Variantes : <b>récurrence forte</b> (on suppose \(P_k\) pour tous les \(k\le n\
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Quand l'implication \\(P\\Rightarrow Q\\) est-elle fausse ?", c: ["quand \\(P\\) est fausse", "quand \\(P\\) est vraie et \\(Q\\) est fausse", "quand \\(Q\\) est fausse", "quand \\(P\\) et \\(Q\\) sont fausses"], r: 1, e: "C'est le seul cas fautif (une promesse non tenue). Si \\(P\\) est fausse, l'implication est vraie quelle que soit \\(Q\\)." },
   { id: "q2", q: "L'implication « si \\(0=1\\), alors \\(0\\times0=1\\times0\\) » est…", c: ["fausse", "vraie", "ni vraie ni fausse", "impossible à décider"], r: 1, e: "L'hypothèse \\(0=1\\) est fausse, donc l'implication est vraie (faux implique n'importe quoi)." },
   { id: "q3", q: "Quelle est la négation de \\(P\\Rightarrow Q\\) ?", c: ["\\(\\neg P\\Rightarrow\\neg Q\\)", "\\(Q\\Rightarrow P\\)", "\\(P\\wedge\\neg Q\\)", "\\(\\neg P\\vee Q\\)"], r: 2, e: "\\(P\\Rightarrow Q\\equiv\\neg P\\vee Q\\) ; on nie avec De Morgan : \\(P\\wedge\\neg Q\\). La négation d'une implication n'est pas une implication." },
@@ -169,7 +170,7 @@ const controles = rotate([
   { id: "q13", q: "Dans une récurrence, que ne faut-il jamais oublier ?", c: ["l'initialisation", "de supposer la propriété pour tous les \\(n\\) dans l'hérédité", "de vérifier \\(n=1000\\)", "de dériver"], r: 0, e: "Sans initialisation, on peut « prouver » des faussetés (\\(P_n:\\ n=n+1\\) est héréditaire). Et on suppose \\(P_n\\) pour un \\(n\\) fixé, pas pour tous." },
   { id: "q14", q: "Pourquoi faut-il une synthèse (vérification) pour résoudre \\(x=\\sqrt{2-x}\\) en élevant au carré ?", c: ["car élever au carré est une implication, pas une équivalence : on peut créer des solutions parasites", "car la racine carrée n'est pas dérivable", "car il y a deux inconnues", "ce n'est jamais nécessaire"], r: 0, e: "\\(a=b\\Rightarrow a^2=b^2\\) mais pas l'inverse : \\(x=-2\\) vérifie \\(x^2=2-x\\) sans vérifier \\(x=\\sqrt{2-x}\\) (racine positive)." },
   { id: "q15", q: "« \\(P\\) est une condition nécessaire pour \\(Q\\) » signifie…", c: ["\\(P\\Rightarrow Q\\)", "\\(Q\\Rightarrow P\\)", "\\(P\\Leftrightarrow Q\\)", "\\(P\\wedge Q\\) est faux"], r: 1, e: "Nécessaire : sans \\(P\\), pas de \\(Q\\), c'est-à-dire \\(Q\\Rightarrow P\\). Suffisante est l'autre sens : \\(P\\Rightarrow Q\\)." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Nier et juger une phrase à quantificateurs",

@@ -1,5 +1,6 @@
 // Cours « Réseaux et Internet » (SN, cours 3). Source (jamais modifiée) : sn cm-3 (= CM8 Réseaux).
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/sn-3.js";
 const r = String.raw;
 
 const ARR = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>`;
@@ -112,7 +113,7 @@ const cours = r`
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Qu'est-ce qu'un protocole ?", c: ["un câble", "un ensemble de règles pour réaliser une communication", "un type de réseau", "une adresse"], r: 1, e: "Règles syntaxiques (formats), sémantiques (sens, erreurs) et de synchronisation (émission, acquittements, retransmission)." },
   { id: "q2", q: "Un réseau d'entreprise dans un bâtiment ou un campus est un…", c: ["PAN", "LAN", "MAN", "WAN"], r: 1, e: "PAN personnel, LAN local, MAN métropolitain (ville), WAN étendu (pays, continent)." },
   { id: "q3", q: "Dans un réseau à diffusion, que se passe-t-il quand une station envoie un message ?", c: ["il est reçu par la seule destinataire", "toutes les stations le reçoivent, celle qui possède l'adresse l'accepte", "il est perdu", "il passe par un serveur"], r: 1, e: "Un seul canal partagé : le message contient l'adresse de destination." },
@@ -129,7 +130,7 @@ const controles = rotate([
   { id: "q14", q: "À quoi sert le NAT ?", c: ["à attribuer des adresses", "à remplacer les adresses privées du réseau local par une adresse publique", "à chiffrer les échanges", "à traduire les noms en adresses"], r: 1, e: "Il a retardé l'épuisement des adresses IPv4. DHCP attribue ; DNS traduit." },
   { id: "q15", q: "Quelle écriture IPv6 est invalide ?", c: ["2001:db8::1", "2001:db8:0:85a3::ac1f:8001", "2001:db8::85a3::ac1f:8001", "::1"], r: 2, e: "On ne peut utiliser « :: » qu'une seule fois (sinon ambigu)." },
   { id: "q16", q: "Qu'est-ce que le hameçonnage ?", c: ["un virus qui chiffre les fichiers", "un faux mail ou faux site imitant un service pour voler des identifiants", "une panne de réseau", "un type de pare-feu"], r: 1, e: "Réflexe : vérifier l'expéditeur et l'URL, ne jamais donner son mot de passe par mail." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Adresses, masque et temps de transfert dans un petit réseau",

@@ -1,3 +1,5 @@
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/calc1-1.js";
 // Cours « Langage mathématique et récurrence » (Math1-calc1, cours 1). Rédigé de zéro pour un lecteur de niveau bas :
 // chaque terme est expliqué, chaque méthode est illustrée. Sources (séances d'origine, jamais modifiées) :
 // calc1 cm-1 et la partie « méthodes de raisonnement » de td-1 (la partie dérivées de td-1 est au cours 2).
@@ -205,7 +207,7 @@ C'est exactement la formule au rang \(n+1\).<br>
 </ul></div>
 `;
 
-const controles = [
+const controles = withQcm([
   { id: "q1", q: "Quelle est la négation de « tous les étudiants ont validé le partiel » ?", c: ["aucun étudiant n'a validé le partiel", "tous les étudiants n'ont pas validé le partiel", "il existe un étudiant qui n'a pas validé le partiel", "il existe un étudiant qui a validé le partiel"], r: 2, e: "On change « tous » en « il existe » et on nie la suite. Un seul étudiant qui échoue suffit. L'option « aucun » est beaucoup trop forte, et « tous n'ont pas validé » est ambigu (elle peut vouloir dire « aucun »)." },
   { id: "q2", q: "L'implication « P ⇒ Q » est fausse exactement quand…", c: ["P est fausse et Q est vraie", "P est vraie et Q est fausse", "P et Q sont toutes les deux fausses", "P et Q sont différentes"], r: 1, e: "C'est la promesse brisée : on a la condition P, mais pas le résultat Q. Dans tous les autres cas, l'implication est vraie." },
   { id: "q3", q: "Si P est fausse, que peut-on dire de « P ⇒ Q » ?", c: ["elle est fausse", "elle est vraie, quelle que soit Q", "elle est vraie seulement si Q est vraie", "on ne peut pas savoir"], r: 1, e: "« Faux implique n'importe quoi » : la promesse n'est jamais brisée si la condition n'est pas remplie." },
@@ -220,10 +222,10 @@ const controles = [
   { id: "q12", q: "La propriété « n = n + 1 » vérifie l'hérédité. Pourquoi n'est-elle pas vraie pour tout n ?", c: ["parce que l'hérédité est fausse", "parce qu'il manque l'initialisation : elle est fausse dès le premier rang", "parce qu'on n'a pas fait de récurrence forte", "elle est vraie pour tout n"], r: 1, e: "Sans premier domino qui tombe, l'effet domino ne démarre pas. Il faut toujours l'initialisation ET l'hérédité." },
   { id: "q13", q: "Quand utilise-t-on une récurrence forte ou double plutôt que simple ?", c: ["quand n est grand", "quand la preuve de P(n+1) a besoin de plusieurs rangs précédents (P(n) et P(n−1), …)", "quand il n'y a pas d'initialisation", "quand la propriété est fausse"], r: 1, e: "Exemple : u(n+2) dépend de u(n+1) et u(n). Il faut deux initialisations et on utilise l'hypothèse à deux rangs." },
   { id: "q14", q: "Que dit-on de la réciproque de « P ⇒ Q » ?", c: ["elle est toujours vraie si P ⇒ Q l'est", "c'est « Q ⇒ P » et elle n'est en général pas équivalente à « P ⇒ Q »", "c'est « non Q ⇒ non P »", "c'est la négation de P ⇒ Q"], r: 1, e: "La réciproque inverse les rôles. « Si c'est un carré alors c'est un rectangle » est vrai, mais pas la réciproque. C'est la contraposée qui est équivalente." },
-];
+], qcm);
 
 // Répartit les bonnes réponses sur A, B, C, D (rotation fixe des choix, la bonne réponse suit).
-controles.forEach((q, i) => { const k = (i * 3 + 1) % q.c.length, n = q.c.length; q.c = q.c.map((_, j) => q.c[(j - k + n) % n]); q.r = (q.r + k) % n; });
+rotate(controles);
 
 const exemple = {
   titre: "Récurrence : la somme des n premiers nombres impairs",

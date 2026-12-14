@@ -1,5 +1,6 @@
 // Cours « Réciproques des fonctions trigonométriques » (Math1-calc1, cours 5). Sources (jamais modifiées) : calc1 cm-5 et td-5.
-import { plot, rotate } from "./_kit.js";
+import { plot, rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/calc1-5.js";
 const r = String.raw;
 const PI = Math.PI;
 const pif = (t) => { const k = Math.round((t / PI) * 4) / 4; const s = { 0: "0", 1: "π", [-1]: "−π", 2: "2π", [-2]: "−2π", 0.5: "π/2", [-0.5]: "−π/2", 0.25: "π/4", [-0.25]: "−π/4", 1.5: "3π/2", [-1.5]: "−3π/2" }[k]; return s ?? t.toFixed(2); };
@@ -121,7 +122,7 @@ ${plot({
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Dans quel intervalle prend ses valeurs \\(\\arccos\\) ?", c: ["\\([-1,1]\\)", "\\([0,\\pi]\\)", "\\(\\left[-\\frac\\pi2,\\frac\\pi2\\right]\\)", "\\(\\mathbb{R}\\)"], r: 1, e: "\\(\\arccos\\) renvoie un <b>angle</b> de \\([0,\\pi]\\) (l'intervalle où \\(\\cos\\) est bijective). Elle est définie sur \\([-1,1]\\) mais prend ses valeurs dans \\([0,\\pi]\\)." },
   { id: "q2", q: "Quel est l'ensemble de définition de \\(\\arcsin\\) ?", c: ["\\(\\mathbb{R}\\)", "\\([-1,1]\\)", "\\(]-1,1[\\)", "\\(\\left[-\\frac\\pi2,\\frac\\pi2\\right]\\)"], r: 1, e: "\\(\\arcsin y\\) cherche un angle de sinus \\(y\\) ; un sinus est toujours dans \\([-1,1]\\), donc \\(\\arcsin\\) est définie sur \\([-1,1]\\) (bornes comprises)." },
   { id: "q3", q: "Que vaut \\(\\arcsin\\left(-\\dfrac12\\right)\\) ?", c: ["\\(\\dfrac\\pi6\\)", "\\(-\\dfrac\\pi6\\)", "\\(\\dfrac{7\\pi}6\\)", "\\(-\\dfrac\\pi3\\)"], r: 1, e: "\\(\\arcsin\\) est impaire : \\(\\arcsin(-\\frac12)=-\\arcsin\\frac12=-\\frac\\pi6\\). \\(\\frac{7\\pi}6\\) a aussi un sinus de \\(-\\frac12\\) mais n'est pas dans \\([-\\frac\\pi2,\\frac\\pi2]\\)." },
@@ -136,7 +137,7 @@ const controles = rotate([
   { id: "q12", q: "Que vaut \\(\\sin(\\arccos x)\\) pour \\(x\\in[-1,1]\\) ?", c: ["\\(x\\)", "\\(\\sqrt{1-x^2}\\)", "\\(-\\sqrt{1-x^2}\\)", "\\(1-x^2\\)"], r: 1, e: "Avec \\(\\theta=\\arccos x\\in[0,\\pi]\\), \\(\\sin\\theta\\ge0\\) et \\(\\sin^2\\theta=1-x^2\\) : \\(\\sin\\theta=\\sqrt{1-x^2}\\)." },
   { id: "q13", q: "Quelle est la dérivée de \\(f(x)=\\arctan(2x)\\) ?", c: ["\\(\\dfrac1{1+4x^2}\\)", "\\(\\dfrac2{1+4x^2}\\)", "\\(\\dfrac2{1+2x^2}\\)", "\\(\\dfrac{2}{\\sqrt{1-4x^2}}\\)"], r: 1, e: "\\((\\arctan u)'=\\dfrac{u'}{1+u^2}\\) avec \\(u=2x\\), \\(u'=2\\), \\(u^2=4x^2\\) : \\(\\dfrac{2}{1+4x^2}\\)." },
   { id: "q14", q: "Pourquoi \\(\\arcsin\\) n'est-elle pas dérivable en 1 ?", c: ["parce qu'elle n'est pas continue en 1", "parce que \\(\\sin'(\\frac\\pi2)=\\cos\\frac\\pi2=0\\) : la tangente est verticale", "parce qu'elle n'est pas définie en 1", "elle est dérivable en 1"], r: 1, e: "\\(\\arcsin(1)=\\frac\\pi2\\) et \\(\\sin'(\\frac\\pi2)=0\\) : d'après le théorème de la bijection, la réciproque a une tangente verticale (\\(\\frac1{\\sqrt{1-y^2}}\\to+\\infty\\))." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Calculer \\(\\arccos\\!\\big(\\cos\\tfrac{7\\pi}4\\big)\\) et dériver \\(\\arcsin(x^2)\\)",

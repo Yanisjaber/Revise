@@ -1,5 +1,6 @@
 // Cours « Ensembles » (Math1-bases2, cours 2). Sources (jamais modifiées) : bases2 cm-3, td-2, polycopié chap. 2, feuille 2.
-import { plot, rotate } from "./_kit.js";
+import { plot, rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/bases2-2.js";
 import { EXOS } from "../bases2.exos.js";
 const r = String.raw;
 
@@ -133,7 +134,7 @@ ${plot({
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Avec \\(E=\\{1,2,3\\}\\), laquelle de ces affirmations est <b>fausse</b> ?", c: ["\\(1\\in E\\)", "\\(\\{1\\}\\subseteq E\\)", "\\(\\{1\\}\\in E\\)", "\\(\\varnothing\\subseteq E\\)"], r: 2, e: "\\(\\{1\\}\\) est un ensemble, pas un élément de \\(E\\) : \\(\\{1\\}\\in E\\) est faux. \\(\\in\\) relie élément et ensemble, \\(\\subseteq\\) relie deux ensembles." },
   { id: "q2", q: "Combien d'éléments a \\(\\mathcal{P}(\\{1,2,3\\})\\) ?", c: ["3", "6", "8", "9"], r: 2, e: "Chaque élément est dedans ou dehors : \\(2^3=8\\) parties (en comptant \\(\\varnothing\\) et l'ensemble lui-même)." },
   { id: "q3", q: "Que vaut \\(\\mathcal{P}(\\varnothing)\\) ?", c: ["\\(\\varnothing\\)", "\\(\\{\\varnothing\\}\\)", "\\(\\{0\\}\\)", "n'existe pas"], r: 1, e: "\\(\\varnothing\\) a une seule partie : lui-même. Donc \\(\\mathcal{P}(\\varnothing)=\\{\\varnothing\\}\\), qui a 1 élément (il n'est pas vide)." },
@@ -149,7 +150,7 @@ const controles = rotate([
   { id: "q13", q: "Quelle fonction caractéristique correspond à \\(A\\cap B\\) ?", c: ["\\(\\mathbf 1_A+\\mathbf 1_B\\)", "\\(\\mathbf 1_A\\cdot\\mathbf 1_B\\)", "\\(1-\\mathbf 1_A\\)", "\\(\\max(\\mathbf 1_A,\\mathbf 1_B)\\)"], r: 1, e: "\\(x\\in A\\cap B\\) quand les deux indicatrices valent 1 : leur produit vaut 1, et 0 sinon. A est faux (vaudrait 2 dans l'intersection), D correspond à l'union." },
   { id: "q14", q: "Le triangle \\(\\{(x,y):0\\le x\\le1,\\ 0\\le y\\le x\\}\\) se réécrit…", c: ["\\(\\{0\\le y\\le1,\\ 0\\le x\\le y\\}\\)", "\\(\\{0\\le y\\le1,\\ y\\le x\\le1\\}\\)", "\\(\\{0\\le y\\le1,\\ 1\\le x\\le y\\}\\)", "\\(\\{0\\le y\\le x,\\ 0\\le x\\le y\\}\\)"], r: 1, e: "Le triangle a pour sommets \\((0,0),(1,0),(1,1)\\), sous la droite \\(y=x\\) : à \\(y\\) fixé, \\(x\\) va de \\(y\\) à 1." },
   { id: "q15", q: "Pourquoi « l'ensemble de tous les ensembles » pose-t-il problème ?", c: ["il est infini", "le paradoxe de Russell : \\(A=\\{x:x\\notin x\\}\\) donnerait \\(A\\in A\\Leftrightarrow A\\notin A\\)", "il n'a pas de complémentaire", "il est vide"], r: 1, e: "C'est le paradoxe de Russell : on aboutit à une contradiction. On évite le problème en travaillant dans un ensemble de référence." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Prouver \\(A\\setminus(B\\cap C)=(A\\setminus B)\\cup(A\\setminus C)\\)",

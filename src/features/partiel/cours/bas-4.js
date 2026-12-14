@@ -1,5 +1,6 @@
 // Cours « Scripts shell » (BAS, cours 4). Sources (jamais modifiées) : bas cm-3 (scripts), td-3, td-4, tp-2.
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/bas-4.js";
 const r = String.raw;
 
 // Shell père lance un shell fils qui exécute le script.
@@ -163,7 +164,7 @@ Bonjour Aglae</code></pre><code>read nom</code> range la ligne tapée dans la va
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Qu'est-ce qu'un script shell ?", c: ["un programme compilé", "un ensemble de commandes Unix rassemblées dans un fichier", "une variable d'environnement", "un type de fichier spécial"], r: 1, e: "Un script est un fichier de commandes exécutées par un shell ; il se comporte comme une commande." },
   { id: "q2", q: "Comment rendre un script directement exécutable ?", c: ["chmod u+x script.sh", "sh script.sh", "exec script.sh", "ln -s script.sh"], r: 0, e: "chmod u+x donne le droit d'exécution au propriétaire ; on lance alors ./script.sh. Avec sh script.sh, pas besoin du droit x." },
   { id: "q3", q: "Dans quel shell s'exécutent les commandes d'un script ?", c: ["dans le shell père", "dans un nouveau shell fils lancé pour le script", "dans le noyau", "dans un autre terminal"], r: 1, e: "Lancer un script lance un shell fils, de même nature que le père." },
@@ -179,7 +180,7 @@ const controles = rotate([
   { id: "q13", q: "Dans un case, que signifie b|c) ?", c: ["b et c", "b ou c", "b puis c", "ni b ni c"], r: 1, e: "Le | signifie « ou » dans les motifs d'un case." },
   { id: "q14", q: "À quoi sert * comme dernier motif d'un case ?", c: ["à répéter", "cas par défaut : n'importe quelle chaîne", "à terminer le script", "à commenter"], r: 1, e: "* accepte n'importe quelle chaîne : c'est le cas par défaut en fin de case." },
   { id: "q15", q: "Que fait read nom ?", c: ["affiche nom", "lit une ligne au clavier et la range dans la variable nom", "lit un fichier nommé nom", "supprime nom"], r: 1, e: "read affecte la ligne saisie à la variable ; read est une des deux façons d'affecter une variable (l'autre : var=expression)." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Écrire un script complet : compter les arguments et les classer",

@@ -1,5 +1,6 @@
 // Cours « Architecture des ordinateurs » (SN, cours 1). Source (jamais modifiée) : sn cm-9-mw3r0owe (CM6 Architecture des systèmes informatiques).
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/sn-1.js";
 const r = String.raw;
 
 const ARR = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>`;
@@ -107,7 +108,7 @@ const cours = r`
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Dans le modèle de von Neumann, où sont stockés le programme et les données ?", c: ["le programme dans le CPU, les données en mémoire", "tous deux dans la mémoire, en binaire", "le programme sur le disque seulement", "dans les bus"], r: 1, e: "Le programme est en mémoire, comme les données : c'est le point clé du modèle." },
   { id: "q2", q: "Quelles sont les deux unités essentielles du microprocesseur ?", c: ["la RAM et la ROM", "l'unité arithmétique et logique et l'unité de commande", "le Northbridge et le Southbridge", "le cache et le bus"], r: 1, e: "L'UAL calcule ; l'unité de commande décode et coordonne. Les registres complètent le CPU." },
   { id: "q3", q: "Qu'est-ce qu'un registre ?", c: ["une mémoire de masse", "une petite mémoire très rapide située dans le processeur", "un bus", "un fichier du système"], r: 1, e: "Les registres stockent opérandes et résultats de l'ALU ; ce sont les mémoires les plus rapides." },
@@ -125,7 +126,7 @@ const controles = rotate([
   { id: "q15", q: "Quel est le rôle du Northbridge ?", c: ["gérer les entrées-sorties USB", "assurer les communications rapides entre CPU, RAM et carte graphique", "chauffer la carte-mère", "stocker le BIOS"], r: 1, e: "Northbridge = communications rapides ; Southbridge = entrées-sorties (USB, SATA, Ethernet…)." },
   { id: "q16", q: "Dans quel registre est rangée l'instruction lue en mémoire ?", c: ["PC", "RI", "AX", "le registre d'état"], r: 1, e: "Le PC donne l'adresse de la prochaine instruction ; elle est rangée dans le registre instruction (RI)." },
   { id: "q17", q: "Que signifie le drapeau Z à 1 ?", c: ["retenue", "résultat nul", "résultat négatif", "dépassement"], r: 1, e: "Z (Zero) : résultat nul. C retenue, N négatif, V dépassement, P parité." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Calculer un débit, une capacité et un temps de transfert",

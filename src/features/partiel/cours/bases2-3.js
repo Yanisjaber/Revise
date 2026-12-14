@@ -1,5 +1,6 @@
 // Cours « Applications » (Math1-bases2, cours 3). Sources (jamais modifiées) : bases2 cm-4, td-3, polycopié chap. 3, feuille 3.
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/bases2-3.js";
 import { EXOS } from "../bases2.exos.js";
 const r = String.raw;
 
@@ -112,7 +113,7 @@ ${arrows("Bijective", ["1", "2", "3"], ["a", "b", "c"], [[0, 1], [1, 2], [2, 0]]
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Quelle condition caractérise une application \\(f:E\\to F\\) ?", c: ["chaque \\(y\\in F\\) a exactement un antécédent", "chaque \\(x\\in E\\) a exactement une image", "chaque \\(x\\in E\\) a au moins deux images", "\\(E\\) et \\(F\\) ont le même nombre d'éléments"], r: 1, e: "Exactement une flèche part de chaque élément du départ. A décrit une bijection, pas une application quelconque." },
   { id: "q2", q: "Quand \\(f\\) et \\(g\\) sont-elles égales ?", c: ["quand \\(f(x)=g(x)\\) pour tout \\(x\\) seulement", "quand elles ont mêmes ensembles de départ et d'arrivée et mêmes valeurs", "quand leurs courbes se croisent", "quand elles ont le même ensemble de départ"], r: 1, e: "Une application est la donnée du départ, de l'arrivée et de la règle. \\(\\sin:\\mathbb{R}\\to\\mathbb{R}\\) et \\(\\sin:[0,+\\infty[\\to\\mathbb{R}\\) sont différentes." },
   { id: "q3", q: "Combien y a-t-il d'applications de \\(\\{1,2,3\\}\\) dans \\(\\{a,b\\}\\) ?", c: ["6", "8", "9", "5"], r: 1, e: "Chaque élément de \\(E\\) a 2 choix d'image : \\(2^3=8\\) (en général \\(|F|^{|E|}\\))." },
@@ -128,7 +129,7 @@ const controles = rotate([
   { id: "q13", q: "Si \\(g\\circ f\\) est injective, que peut-on dire ?", c: ["\\(g\\) est injective", "\\(f\\) est injective", "\\(f\\) est surjective", "\\(g\\) est surjective"], r: 1, e: "Si \\(f(x)=f(x')\\), alors \\(g(f(x))=g(f(x'))\\), donc \\(x=x'\\). Seule \\(f\\) est forcément injective." },
   { id: "q14", q: "Quelle inclusion est toujours vraie ?", c: ["\\(f^{-1}(f(A))\\subseteq A\\)", "\\(A\\subseteq f^{-1}(f(A))\\)", "\\(B\\subseteq f(f^{-1}(B))\\)", "\\(f(A\\cap A')=f(A)\\cap f(A')\\)"], r: 1, e: "Si \\(x\\in A\\), alors \\(f(x)\\in f(A)\\), donc \\(x\\in f^{-1}(f(A))\\). L'égalité demande l'injectivité ; C demande la surjectivité ; D n'est vraie que pour \\(f\\) injective." },
   { id: "q15", q: "Pour \\(f(x)=x^2\\) sur \\(\\mathbb{R}\\), \\(A=\\{-1\\}\\), \\(A'=\\{1\\}\\), que vaut \\(f(A\\cap A')\\) ?", c: ["\\(\\{1\\}\\)", "\\(\\varnothing\\)", "\\(\\{-1,1\\}\\)", "\\(\\{0\\}\\)"], r: 1, e: "\\(A\\cap A'=\\varnothing\\), donc \\(f(\\varnothing)=\\varnothing\\), alors que \\(f(A)\\cap f(A')=\\{1\\}\\) : l'inclusion \\(f(A\\cap A')\\subseteq f(A)\\cap f(A')\\) peut être stricte." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Montrer qu'une application est bijective et calculer sa réciproque",

@@ -1,5 +1,6 @@
 // Cours « Sécurité et vie privée en ligne » (SN, cours 4). Source (jamais modifiée) : sn cm-1 (CM1 Protection et sécurité).
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/sn-4.js";
 const r = String.raw;
 
 const ARR = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>`;
@@ -98,7 +99,7 @@ const cours = r`
 <table class="tbl"><tr><th>Question</th><th>Réponse du cours</th></tr><tr><td>Suis-je anonyme ?</td><td>Vis-à-vis des utilisateurs, en partie ; vis-à-vis des sites et FAI, non (justice).</td></tr><tr><td>Cette photo est-elle anodine ?</td><td>Aucun indice seul ne t'identifie ; leur recoupement, si.</td></tr><tr><td>Le cadenas suffit-il ?</td><td>Il prouve un échange chiffré, pas le bon site ni une liste d'autorités saine.</td></tr><tr><td>Ce logiciel gratuit est-il sûr ?</td><td>Un logiciel cracké peut être un cheval de Troie.</td></tr><tr><td>Comment ce malware est-il arrivé ?</td><td>Par toi (cheval de Troie), un hôte (virus) ou seul (ver).</td></tr><tr><td>Cet objet me surveille-t-il ?</td><td>Il en a les moyens ; cela dépend de la confiance accordée à son concepteur.</td></tr></table>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Que retient l'informaticien du fait divers du numéro d'aide saturé ?", c: ["Internet est un espace sans droit", "ce qui se passe en ligne a des répercussions dans la vie réelle", "l'anonymat est total", "seul le matériel est puni"], r: 1, e: "Des personnes en détresse n'ont pas pu joindre le service : il n'existe pas de « zone informatique » où le droit ne s'appliquerait pas." },
   { id: "q2", q: "L'anonymat en ligne vaut…", c: ["vis-à-vis de tous, toujours", "vis-à-vis des autres utilisateurs, pas vis-à-vis de l'infrastructure (sites, FAI) sur demande de la justice", "seulement avec un VPN", "jamais"], r: 1, e: "Sites web et FAI peuvent retrouver les personnes sur demande de la justice." },
   { id: "q3", q: "Quelle est la définition d'une identité ?", c: ["un nom d'utilisateur", "une chose liée à une unique personne", "un mot de passe", "une adresse mail"], r: 1, e: "La connaître permet d'apprendre beaucoup de choses sur la personne." },
@@ -115,7 +116,7 @@ const controles = rotate([
   { id: "q14", q: "Quelle est la différence entre cheval de Troie, virus et ver ?", c: ["ce qu'ils font une fois en place", "de quoi ils ont besoin pour arriver : toi, un hôte, rien (réseau)", "leur taille", "leur éditeur"], r: 1, e: "Cheval de Troie : tu l'installes ; virus : s'insère dans un hôte ; ver : se propage seul par le réseau." },
   { id: "q15", q: "Pourquoi se méfier d'un logiciel « craqué » gratuit ?", c: ["il est trop lent", "il peut être un cheval de Troie : demande-toi ce que gagne celui qui le distribue", "il est interdit partout", "il pèse trop"], r: 1, e: "Quelqu'un a passé du temps à le modifier pour te le donner." },
   { id: "q16", q: "Pourquoi un assistant vocal est-il un micro allumé en permanence ?", c: ["par défaut de conception", "il doit entendre son mot d'activation", "il ne l'est pas", "pour économiser de l'énergie"], r: 1, e: "Ce qu'il fait du reste dépend de la confiance accordée au constructeur." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Analyser une situation : mail suspect et site au cadenas",

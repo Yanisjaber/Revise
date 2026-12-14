@@ -1,5 +1,6 @@
 // Cours « Systèmes d'exploitation » (SN, cours 2). Source (jamais modifiée) : sn cm-2 (CM2).
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/sn-2.js";
 const r = String.raw;
 
 // Couches et ressources gérées par le SE.
@@ -99,7 +100,7 @@ const cours = r`
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Quelles sont les quatre ressources gérées par le SE ?", c: ["souris, clavier, écran, imprimante", "processeur, mémoire vive, stockage, entrées/sorties", "noyau, SGF, shell, BIOS", "UID, GID, PID, PPID"], r: 1, e: "Processeur (ordonnancement), RAM (allocation), stockage (arborescence), E/S (via les pilotes)." },
   { id: "q2", q: "Quel est le rôle du BIOS au démarrage ?", c: ["gérer les processus", "programme en ROM qui vérifie les composants puis charge le SE", "gérer les droits d'accès", "compiler le noyau"], r: 1, e: "Le SE est sur le disque qu'il gère lui-même : le BIOS, en mémoire morte, amorce le chargement." },
   { id: "q3", q: "Qu'est-ce qu'une distribution Linux ?", c: ["le noyau Linux seul", "noyau Linux + logiciels GNU + environnement de bureau", "un shell", "un type de fichier"], r: 1, e: "Ex. Ubuntu, Fedora, Mint." },
@@ -115,7 +116,7 @@ const controles = rotate([
   { id: "q13", q: "Que fait Ctrl C sur un processus au premier plan ?", c: ["le suspend", "l'interrompt (le termine)", "le met en arrière-plan", "le duplique"], r: 1, e: "Ctrl C interrompt ; Ctrl Z suspend." },
   { id: "q14", q: "Que fait ls | wc -w ?", c: ["écrit la liste dans un fichier", "compte les entrées du répertoire courant", "supprime les fichiers", "trie la liste"], r: 1, e: "Le pipe envoie la sortie de ls à wc -w (nombre de mots, un par entrée)." },
   { id: "q15", q: "Quelle commande est irréversible et dangereuse ?", c: ["pwd", "rm -R rep", "cd", "ls -l"], r: 1, e: "rm -R supprime récursivement tout un sous-arbre sans corbeille." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Régler des droits et contrôler un processus",

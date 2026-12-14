@@ -1,5 +1,6 @@
 // Cours « Complexité » (Algo 1, cours 4). Sources (jamais modifiées) : algo1 cm-3 (partie 2), td-2 (complexité), cm-5 (= TP5).
-import { plot, rotate } from "./_kit.js";
+import { plot, rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/algo1-4.js";
 const r = String.raw;
 
 // Dichotomie sur n = 27 : la zone [a,b[ est coupée en deux à chaque test.
@@ -188,7 +189,7 @@ def puissance_B(a, n):          # exponentiation rapide : ~log2(n) tours
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Qu'est-ce que la complexité d'un algorithme ?", c: ["la difficulté de lecture du code", "les ressources (temps, mémoire) nécessaires, en fonction de la taille de l'entrée", "le nombre de lignes du code", "le nombre de variables"], r: 1, e: "La complexité est une mesure des ressources utilisées en fonction de la taille de l'entrée (valeur d'un entier, longueur d'un tableau)." },
   { id: "q2", q: "Quand n est multiplié par 10 et que le temps est multiplié par environ 10, la complexité est…", c: ["O(1)", "O(log n)", "O(n)", "O(n²)"], r: 2, e: "Temps proportionnel à n : complexité linéaire. ×100 correspondrait à O(n²)." },
   { id: "q3", q: "Quand n est multiplié par 10 et que le temps est multiplié par environ 100, la complexité est…", c: ["O(n)", "O(n²)", "O(log n)", "O(1)"], r: 1, e: "10² = 100 : c'est la signature d'une complexité quadratique." },
@@ -204,7 +205,7 @@ const controles = rotate([
   { id: "q13", q: "Quelle est la complexité de l'exponentiation rapide ?", c: ["O(n)", "O(log n)", "O(n²)", "O(1)"], r: 1, e: "À chaque tour l'exposant est divisé par 2 : environ log₂ n tours. La version naïve est en O(n)." },
   { id: "q14", q: "Pourquoi la puissance naïve avec un entier Python devient-elle quadratique ?", c: ["à cause du while", "car le résultat devient un très grand entier et chaque multiplication coûte de plus en plus cher", "car Python est lent", "car on utilise un tableau"], r: 1, e: "L'hypothèse « une opération = temps constant » n'est vraie que pour des nombres de taille bornée. Avec de très grands entiers, une multiplication a un coût croissant." },
   { id: "q15", q: "Pour passer de deux boucles imbriquées O(n²) à un seul parcours O(n), on…", c: ["utilise un autre langage", "garde un état (maximum, minimum, compteur…) mis à jour à chaque élément", "trie le tableau d'abord", "double la mémoire"], r: 1, e: "C'est la même idée pour deux_maxima, la meilleure plus-value et le collier : on met à jour un état au lieu de tout recalculer." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Estimer, compter et améliorer : le plus grand écart d'un tableau",

@@ -2,8 +2,25 @@
 
 // Répartit les bonnes réponses sur A, B, C, D (rotation fixe des choix ; la bonne réponse suit).
 export function rotate(controles) {
-  controles.forEach((q, i) => { const n = q.c.length, k = (i * 3 + 1) % n; q.c = q.c.map((_, j) => q.c[(j - k + n) % n]); q.r = (q.r + k) % n; });
+  // Lettre de la bonne réponse : tirage pseudo-aléatoire fixe (graine), mais équilibré (autant de A, B, C, D à une unité près) et jamais le même ordre d'un cours à l'autre.
+  const target = controles.map((_, i) => i % 4);
+  for (let salt = 0; salt < 200; salt++) {   // on retient le premier tirage sans série de plus de 3 lettres identiques
+    let s = (0x9e3779b9 ^ controles.length) + salt * 7919 + [...controles.map((q) => q.q).join("")].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) | 0, 7); const rnd = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const tg = controles.map((_, i) => i % 4);
+    for (let i = tg.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [tg[i], tg[j]] = [tg[j], tg[i]]; }
+    let run = 1, max = 1; for (let i = 1; i < tg.length; i++) { run = tg[i] === tg[i - 1] ? run + 1 : 1; max = Math.max(max, run); }
+    target.splice(0, target.length, ...tg); if (max <= 3) break;
+  }
+  controles.forEach((q, i) => { const n = q.c.length, k = (((target[i] % n) - q.r) % n + n) % n; q.c = q.c.map((_, j) => q.c[(j - k + n) % n]); q.r = (q.r + k) % n; });
   return controles;
+}
+
+// Q(id, énoncé, [bonne, mauvaise1, mauvaise2, mauvaise3], explication) : la bonne réponse est écrite en premier ; rotate() la répartit ensuite sur A–D.
+export const Q = (id, q, c, e) => ({ id, q, c, r: 0, e });
+// Applique les corrections (fix : id -> champs à remplacer, ex. {c:[…], r:0}) puis ajoute les questions supplémentaires (extra).
+export function withQcm(base, qcm) {
+  const fixed = base.map((q) => (qcm.fix[q.id] ? { ...q, ...qcm.fix[q.id] } : q));
+  return [...fixed, ...qcm.extra];
 }
 
 const COL = { acc: "var(--acc)", ok: "var(--ok)", ko: "var(--ko,#c0392b)", amber: "var(--amber,#b7791f)", mute: "var(--muted)", text: "currentColor" };

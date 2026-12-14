@@ -1,5 +1,6 @@
 // Cours « Spécification de fonction » (Algo 1, cours 2). Sources (jamais modifiées) : algo1 cm-2, td-1 (spécification), tp-2.
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/algo1-2.js";
 const r = String.raw;
 
 const contrat = `<svg viewBox="0 0 560 150" style="width:100%;max-width:600px" role="img" aria-label="Contrat entre le client et le prestataire">
@@ -202,7 +203,7 @@ def est_majorant(liste, m):        # m >= tous les elements ?
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Qu'est-ce qu'une pré-condition ?", c: ["ce que le résultat doit vérifier", "ce que les paramètres doivent vérifier pour que le problème soit résoluble", "le type de la fonction", "un commentaire placé avant la fonction"], r: 1, e: "La pré-condition porte sur les paramètres (ex. b > 0). La condition sur le résultat est la post-condition." },
   { id: "q2", q: "Que doit faire intervenir une post-condition ?", c: ["uniquement le résultat", "le résultat ET les paramètres", "uniquement les types", "le code de la fonction"], r: 1, e: "« Le résultat est un entier » ne dit rien : la post-condition relie le résultat aux paramètres (a == q*b + r)." },
   { id: "q3", q: "Que contient une spécification de fonction ?", c: ["le code de la fonction", "les types, la pré-condition et la post-condition", "uniquement des exemples", "les tests unitaires"], r: 1, e: "Spécification = types des paramètres et du retour + pré-condition + post-condition. Rien de plus, rien de moins." },
@@ -218,7 +219,7 @@ const controles = rotate([
   { id: "q13", q: "Pour [1, 2, 3], la valeur m = 10 vérifie…", c: ["est_membre seulement", "est_majorant seulement", "les deux", "aucune des deux"], r: 1, e: "10 est supérieur à tous les éléments (majorant) mais n'est pas dans la liste. C'est pourquoi la clause est_membre est indispensable." },
   { id: "q14", q: "Quelle est la pré-condition de calculer_maximum ?", c: ["len(liste) > 0", "len(liste) == 0", "liste[0] > 0", "aucune"], r: 0, e: "Le maximum d'une liste vide n'existe pas : la pré-condition exige une liste non vide." },
   { id: "q15", q: "Quelle différence entre test de propriété et test unitaire ?", c: ["il n'y en a pas", "les tests de propriété vérifient à chaque appel réel avec des paramètres quelconques ; les unitaires ciblent des cas choisis", "les tests unitaires utilisent assert, pas les tests de propriété", "les tests de propriété prouvent que le code est correct pour toutes les valeurs"], r: 1, e: "Ils sont complémentaires. Seule la vérification formelle prouve pour toutes les valeurs (Dijkstra : le test montre la présence de bugs, jamais leur absence)." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Spécifier une fonction : puissance entière",

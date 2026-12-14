@@ -1,5 +1,6 @@
 // Cours « Expressions régulières et filtres » (BAS, cours 3). Sources (jamais modifiées) : bas cm-3 (regex), td-2, cm-6 (= CM5 : cut, tr, sed), tp-1 (grep, sort, cut).
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/bas-3.js";
 const r = String.raw;
 
 // Tableau de correspondances : lignes de r.txt × motifs grep.
@@ -139,7 +140,7 @@ s/é/\&amp;eacute;/g</code></pre><code>chmod u+x accents2html</code> puis <code>
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Qu'est-ce qu'une expression régulière ?", c: ["un nom de fichier avec jokers", "un modèle de lignes de texte, composé de caractères normaux et de métacaractères", "une commande", "une variable du shell"], r: 1, e: "Une ligne y correspond ou non ; on la passe à grep, sed, expr…" },
   { id: "q2", q: "Que signifie * dans une expression régulière ?", c: ["n'importe quelle chaîne", "le caractère précédent répété 0 fois ou plus", "un caractère quelconque", "la fin de ligne"], r: 1, e: "Dans une regex, * répète le caractère qui précède. Dans un nom de fichier (shell), * est n'importe quelle chaîne." },
   { id: "q3", q: "Quelle ligne est affichée par grep '^a.*' ?", c: ["les lignes finissant par a", "les lignes commençant par a", "les lignes contenant exactement a", "les lignes vides"], r: 1, e: "^ ancre le début de ligne : a en premier, puis n'importe quelle suite." },
@@ -155,7 +156,7 @@ const controles = rotate([
   { id: "q13", q: "Que fait sed -e 's/te//g' ?", c: ["supprime la 1re occurrence de te", "supprime toutes les occurrences de te de chaque ligne", "remplace te par rien dans le fichier", "supprime les lignes contenant te"], r: 1, e: "g signifie globale : toutes les occurrences. Et le fichier lui-même n'est pas modifié." },
   { id: "q14", q: "Dans s/\\​(.*\\​) \\​(.*\\​)$/\\2 \\1/, que fait \\2 \\1 ?", c: ["double la ligne", "échange la dernière partie et le début : le dernier mot passe en tête", "supprime le dernier mot", "affiche le numéro de ligne"], r: 1, e: "\\​(…\\​) capture ; \\1 = début, \\2 = dernier mot. Les remettre dans l'ordre 2 puis 1 place le dernier mot en premier." },
   { id: "q15", q: "Quelle commande liste les noms des fichiers .txt d'après ls -l ?", c: ["ls -l | cut -f9 -d' '", "ls -l *.txt | tr -s ' ' | cut -f9 -d' '", "ls -l | grep 9", "ls -l | sed 9"], r: 1, e: "On compresse d'abord les espaces (largeur variable des colonnes), puis le nom est le 9e champ." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Choisir et écrire la bonne commande de filtrage",

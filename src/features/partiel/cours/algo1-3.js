@@ -1,5 +1,6 @@
 // Cours « Tableaux et matrices » (Algo 1, cours 3). Sources (jamais modifiées) : algo1 cm-3 (partie 1), tp-3, td-2 (matrices), tp-5 (= TP4).
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/algo1-3.js";
 const r = String.raw;
 
 // Un tableau dessiné en cases avec les indices. `mis` = indices surlignés, `etiq` = étiquette sous une case.
@@ -183,7 +184,7 @@ Pour <code>m</code> ci-dessus : <code>somme_ligne(m, 1) = 5+6+7+8 = 26</code> et
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Combien d'opérations compte le type abstrait Tableau de l'UE ?", c: ["2 : lire et écrire", "4 : créer, longueur, lire, écrire", "6 avec append et pop", "autant que les listes Python"], r: 1, e: "Créer, longueur, lire, écrire. Les méthodes qui changent la taille (append, insert, pop) sont interdites." },
   { id: "q2", q: "Pourquoi append, insert et pop sont-ils interdits sur un tableau ?", c: ["ils sont trop lents", "ils changent la longueur, alors qu'un tableau a une taille fixe", "ils n'existent pas en Python", "ils modifient les types"], r: 1, e: "La règle « nombre d'éléments fixe » est cassée par toute méthode qui change la longueur." },
   { id: "q3", q: "Un tableau t de longueur 5 : quels sont ses indices valides ?", c: ["1 à 5", "0 à 5", "0 à 4", "1 à 4"], r: 2, e: "Les indices vont de 0 à len(t) − 1 = 4. t[5] est une erreur (décalage de 1)." },
@@ -199,7 +200,7 @@ const controles = rotate([
   { id: "q13", q: "Pourquoi tester qu'une case voisine existe avant de la lire ?", c: ["pour aller plus vite", "pour ne pas lire en dehors de la matrice (et éviter les indices négatifs qui lisent la mauvaise case)", "parce que Python l'exige", "pour éviter l'aliasing"], r: 1, e: "En bord ou en coin, certains voisins n'existent pas. Attention : m[-1] est valide en Python mais lit la dernière ligne, pas un voisin !" },
   { id: "q14", q: "Quelle est la distance de Manhattan entre (i1, j1) et (i2, j2) ?", c: ["abs(i1 − i2) + abs(j1 − j2)", "(i1 − i2)² + (j1 − j2)²", "max(i1, i2)", "i1 × j2"], r: 0, e: "On additionne les déplacements verticaux et horizontaux (comme dans une ville en damier)." },
   { id: "q15", q: "Une matrice m est symétrique si…", c: ["m[i][j] == m[j][i] pour tous i, j", "m[i][j] == m[i][i]", "elle est triée", "toutes ses lignes sont égales"], r: 0, e: "Une matrice symétrique est égale à sa transposée (donc carrée) : m[i][j] == m[j][i]." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Parcourir une matrice : trouver le plus grand élément et sa position",

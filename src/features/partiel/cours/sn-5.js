@@ -1,5 +1,6 @@
 // Cours « Droit du numérique : logiciels, licences et données personnelles » (SN, cours 5). Sources (jamais modifiées) : sn cm-9 (CM3 licences), cm-9-mw3que2l (CM4 RGPD).
-import { rotate } from "./_kit.js";
+import { rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/sn-5.js";
 const r = String.raw;
 
 // Gratuit / libre : quatre cases.
@@ -98,7 +99,7 @@ const cours = r`
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Que protège le droit d'auteur pour un logiciel ?", c: ["son effet (l'invention)", "le programme lui-même (son code)", "le contrat avec l'utilisateur", "son prix"], r: 1, e: "Code → droit d'auteur ; effet/invention → brevet ; contrat avec l'utilisateur → licence." },
   { id: "q2", q: "Un brevet logiciel est possible…", c: ["en Europe seulement", "aux États-Unis et au Japon, pas en Europe", "nulle part", "partout"], r: 1, e: "En Europe, on exclut le brevet sur un logiciel « en tant que tel »." },
   { id: "q3", q: "Pourquoi peut-on décompiler un logiciel en Europe ?", c: ["pour le copier", "à des fins d'interopérabilité", "pour le vendre", "jamais"], r: 1, e: "C'est la seule raison qui l'autorise en Europe ; interdit aux États-Unis." },
@@ -115,7 +116,7 @@ const controles = rotate([
   { id: "q14", q: "Parmi ceux-ci, quel n'est PAS un critère du consentement valable ?", c: ["libre", "éclairé", "pré-coché par défaut", "univoque"], r: 2, e: "Il doit être libre, spécifique, éclairé, univoque (acte positif, jamais une case pré-cochée) et retirable." },
   { id: "q15", q: "Une donnée pseudonymisée est…", c: ["anonyme", "toujours une donnée personnelle", "hors RGPD", "supprimée"], r: 1, e: "Réversible avec la table de correspondance : le RGPD s'applique. Anonymisée = irréversible = plus personnelle." },
   { id: "q16", q: "Quelle sanction maximale de la CNIL avec le RGPD ?", c: ["1 000 €", "20 millions d'euros ou 4 % du chiffre d'affaires mondial (le plus élevé)", "1 million d'euros", "aucune"], r: 1, e: "La CNIL informe, contrôle, reçoit les plaintes et sanctionne." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Choisir une licence et vérifier la conformité RGPD d'un petit projet",

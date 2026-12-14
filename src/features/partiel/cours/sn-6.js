@@ -1,5 +1,6 @@
 // Cours « Informatique graphique : les mondes numériques 3D » (SN, cours 6). Source (jamais modifiée) : sn cm-9-mw3qq5bf (CM5, Loïc Barthe, IRIT).
-import { plot, rotate } from "./_kit.js";
+import { plot, rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/sn-6.js";
 const r = String.raw;
 
 // Maillage : sommets, arêtes, faces.
@@ -95,7 +96,7 @@ ${plot({
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Comment représente-t-on la forme d'un objet 3D dans un maillage ?", c: ["par des images", "par les coordonnées (x, y, z) des sommets de polygones (souvent des triangles)", "par son poids", "par une équation unique"], r: 1, e: "Les sommets, reliés par des arêtes, forment des faces." },
   { id: "q2", q: "Pourquoi utilise-t-on des triangles ?", c: ["ils sont plus beaux", "trois points forment toujours un plan : forme la plus simple et rapide ; tout polygone se découpe en triangles", "ils sont plus grands", "ils économisent de la couleur"], r: 1, e: "C'est aussi ce que le GPU sait traiter le plus vite." },
   { id: "q3", q: "Quels sont les trois domaines fondamentaux de l'informatique graphique ?", c: ["son, image, vidéo", "modélisation géométrique, animation, rendu", "jeu, film, simulation", "pixels, normales, textures"], r: 1, e: "Jeu, film et simulation sont les trois familles d'applications." },
@@ -111,7 +112,7 @@ const controles = rotate([
   { id: "q13", q: "Comment calcule-t-on la normale à une surface définie par f ?", c: ["en additionnant f", "en dérivant l'équation de f", "en prenant le maximum de f", "en divisant par R"], r: 1, e: "La normale est le vecteur orthogonal à la surface, obtenu par dérivation." },
   { id: "q14", q: "Quel est le défaut du skinning classique près des articulations ?", c: ["il est trop rapide", "il donne des déformations lisses et trop molles (volume perdu, papier de bonbon)", "il n'utilise pas de squelette", "il ne gère pas les couleurs"], r: 1, e: "Moyenne pondérée des mouvements des os : on voudrait de vrais plis." },
   { id: "q15", q: "Quel message mathématique retenir du cours ?", c: ["les maths ne servent pas", "la sphère, la distance et la somme de fonctions sont un support aux sciences du numérique", "il faut des intégrales", "seuls les triangles comptent"], r: 1, e: "Du cercle et de la sphère à la déformation de la peau d'un personnage." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Calculer sur une sphère et sur un budget de temps",

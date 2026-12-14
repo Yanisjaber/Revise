@@ -1,6 +1,7 @@
 // Cours « Dérivées et fonctions composées » (Math1-calc1, cours 2). Sources (jamais modifiées) : calc1 cm-2, td-2 et la
 // fiche de dérivées / exercices de dérivées de td-1.
-import { plot, rotate } from "./_kit.js";
+import { plot, rotate, withQcm } from "./_kit.js";
+import qcm from "./qcm/calc1-2.js";
 const r = String.raw;
 
 const cours = r`
@@ -181,7 +182,7 @@ ${plot({
 </ul></div>
 `;
 
-const controles = rotate([
+const controles = rotate(withQcm([
   { id: "q1", q: "Quel est le domaine de \\(f(x)=\\ln(1-x^2)\\) ?", c: ["\\(\\mathbb{R}\\)", "\\(]-1,1[\\)", "\\([-1,1]\\)", "\\(]-\\infty,-1[\\cup]1,+\\infty[\\)"], r: 1, e: "Il faut \\(1-x^2>0\\), soit \\(x^2<1\\), soit \\(-1<x<1\\). Les bornes sont exclues car \\(\\ln\\) n'existe qu'en un nombre <b>strictement</b> positif." },
   { id: "q2", q: "Avec \\(f(x)=x+3\\) et \\(g(x)=x^2\\), que vaut \\((g\\circ f)(x)\\) ?", c: ["\\(x^2+3\\)", "\\((x+3)^2\\)", "\\(x^2+9\\)", "\\(x^3+3x^2\\)"], r: 1, e: "\\(g\\circ f\\) : on applique \\(f\\) d'abord, puis \\(g\\) : \\(g(f(x))=g(x+3)=(x+3)^2\\). \\(x^2+3\\) serait \\(f\\circ g\\)." },
   { id: "q3", q: "Que vaut la dérivée de \\(\\ln(x^2+1)\\) ?", c: ["\\(\\dfrac1{x^2+1}\\)", "\\(\\dfrac{2x}{x^2+1}\\)", "\\(2x\\ln(x^2+1)\\)", "\\(\\ln(2x)\\)"], r: 1, e: "\\((\\ln u)'=\\dfrac{u'}{u}\\) avec \\(u=x^2+1\\), \\(u'=2x\\). Oublier le facteur \\(u'=2x\\) donne la réponse A (fausse)." },
@@ -196,7 +197,7 @@ const controles = rotate([
   { id: "q12", q: "Que vaut la dérivée de \\(e^{x^2}\\) ?", c: ["\\(e^{x^2}\\)", "\\(2x\\,e^{x^2}\\)", "\\(x^2e^{x^2-1}\\)", "\\(e^{2x}\\)"], r: 1, e: "\\((e^u)'=u'e^u\\) avec \\(u=x^2\\). Il ne faut pas oublier le facteur \\(u'=2x\\)." },
   { id: "q13", q: "Quelle est l'équation de la tangente à la courbe de \\(f\\) en \\(a\\) ?", c: ["\\(y=f'(a)\\,x\\)", "\\(y=f(a)+f'(a)(x-a)\\)", "\\(y=f(a)(x-a)\\)", "\\(y=f'(a)+f(a)(x-a)\\)"], r: 1, e: "La tangente passe par le point \\((a,f(a))\\) et a pour pente \\(f'(a)\\) : \\(y=f(a)+f'(a)(x-a)\\)." },
   { id: "q14", q: "Quel est le domaine de \\(f(x)=\\dfrac1{x^2-3x+2}\\) ?", c: ["\\(\\mathbb{R}\\setminus\\{1,2\\}\\)", "\\(\\mathbb{R}\\setminus\\{-1,-2\\}\\)", "\\(\\mathbb{R}\\setminus\\{0\\}\\)", "\\(]1,2[\\)"], r: 0, e: "On interdit les valeurs qui annulent le dénominateur : \\(x^2-3x+2=(x-1)(x-2)=0\\iff x=1\\) ou \\(x=2\\)." },
-]);
+], qcm));
 
 const exemple = {
   titre: "Domaine, dérivée et tangente de \\(f(x)=\\ln(\\sqrt x-1)\\)",
